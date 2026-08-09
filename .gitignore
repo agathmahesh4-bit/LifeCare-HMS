@@ -1,0 +1,49 @@
+# ============================================================
+# .gitignore for Hospital Management System
+# PHP / MySQL / XAMPP Project
+# ============================================================
+
+# ---- Sensitive Configuration ----
+# If you ever move DB credentials to a config file, ignore it:
+config/config.php
+config/secrets.php
+.env
+.env.*
+
+# ---- XAMPP / Server Files ----
+/phpmyadmin/
+*.log
+error_log
+
+# ---- OS Files ----
+.DS_Store
+Thumbs.db
+desktop.ini
+ehthumbs.db
+
+# ---- IDE & Editor ----
+.vscode/
+.idea/
+*.sublime-project
+*.sublime-workspace
+*.swp
+*.swo
+*~
+
+# ---- Compiled / Cache ----
+*.cache
+*.tmp
+*.bak
+*.orig
+
+# ---- Node (if ever added) ----
+node_modules/
+npm-debug.log*
+
+# ---- Composer (if ever added) ----
+vendor/
+composer.lock
+
+# ---- Keep images folder tracked (they are project assets) ----
+!images/
+!images/**
