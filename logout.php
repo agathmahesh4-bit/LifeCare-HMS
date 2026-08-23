@@ -1,17 +1,19 @@
 <?php
 // ============================================================
-// logout.php - Admin Logout
-// Project: Hospital Management System
+// logout.php  ─  Admin Logout
+// Location  : logout.php  (project root)
+// Project   : LifeCare Hospital Management System
 // ============================================================
 
-session_start();    // Start session to access session variables
+session_start();        // Start session so we can access & destroy it
 
-// Destroy all session data
-session_unset();    // Remove all session variables
-session_destroy();  // Destroy the session
+// Unset all session variables
+session_unset();
 
-// Redirect to login page with a success message
-// We use a GET parameter to show a message on the login page
-header("Location: login.php?msg=loggedout");
+// Destroy the session completely
+session_destroy();
+
+// Redirect to login page
+header('Location: /HMS/login.php');
 exit();
 ?>

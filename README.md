@@ -33,7 +33,7 @@
 | Feature | Description |
 |---------|-------------|
 | 🏠 **Home Page** | Hero section, live hospital stats, about section |
-| 👨‍⚕️ **Our Doctors** | Live doctor directory from database with department filters |
+| 👨‍⚕️ **Our Doctors** | Live doctor directory pulled from the database |
 | 📷 **Photo Gallery** | Hospital facility photos with hover effects |
 | 📅 **Book Appointment** | Public appointment booking — no login required |
 | 🩺 **Services** | Medical departments overview |
@@ -49,57 +49,52 @@
 | 📅 **Appointment CRUD** | Book, Edit, Cancel appointments with status tracking |
 
 ### 🛡️ Smart Features
-- **Duplicate appointment prevention** — same doctor, same slot blocked
+- **Duplicate slot prevention** — same doctor + same date + time is blocked
 - **Delete protection** — doctors/patients with linked appointments cannot be deleted
 - **Auto patient registration** — public booking auto-registers new patients
-- **Returning patient detection** — recognized by phone number on re-booking
-- **Status tracking** — Pending / Confirmed / Cancelled with color badges
+- **Returning patient detection** — recognised by phone number on re-booking
+- **Status tracking** — Pending / Confirmed / Cancelled with colour badges
 
 ---
 
-## 🖼️ Screenshots
-
-> **Home Page** — Hero, Stats, Services  
-> **Admin Dashboard** — Live stats cards, recent appointments  
-> **Doctor Management** — CRUD with modal popups  
-> **Book Appointment** — Public booking form with OPD info panel  
-> **Photo Gallery** — Hospital facility showcase  
-
-*(Run locally via XAMPP to see the full interface)*
-
----
-
-## 🗂️ Project Structure
+## 📁 Project Structure
 
 ```
 LifeCare-HMS/
 │
-├── 📄 index.php                  ← Public home page
-├── 📄 login.php                  ← Admin login
-├── 📄 logout.php                 ← Session logout
-├── 📄 book_appointment.php       ← Public appointment booking
-├── 📄 hospital.sql               ← Database schema + seed data
+├── 📁 frontend/                    ← All UI / client-side assets
+│   ├── css/
+│   │   └── style.css               ← Complete blue/white theme (custom, no Bootstrap)
+│   ├── js/
+│   │   └── main.js                 ← Common JS — modals, auto-hide alerts
+│   └── images/
+│       ├── hospital_exterior.jpg
+│       ├── hospital_reception.jpg
+│       ├── hospital_operation.jpg
+│       ├── hospital_patient_room.jpg
+│       └── doctor_consulting.jpg
 │
-├── 📁 css/
-│   └── style.css                 ← Complete blue/white theme
+├── 📁 backend/                     ← All server-side PHP
+│   ├── config/
+│   │   └── db.php                  ← DB connection + BASE_URL constant
+│   ├── includes/
+│   │   ├── header.php              ← Common navbar (uses BASE_URL)
+│   │   └── footer.php              ← Common footer
+│   └── admin/
+│       ├── dashboard.php           ← Admin overview with live stats
+│       ├── doctors.php             ← Doctor management CRUD
+│       ├── patients.php            ← Patient management CRUD
+│       └── appointments.php        ← Appointment management CRUD
 │
-├── 📁 images/
-│   ├── hospital_exterior.jpg
-│   ├── hospital_reception.jpg
-│   ├── hospital_operation.jpg
-│   ├── hospital_patient_room.jpg
-│   └── doctor_consulting.jpg
+├── 📁 database/
+│   └── hospital.sql                ← DB schema + seed data (import this first)
 │
-├── 📁 includes/
-│   ├── db.php                    ← Database connection
-│   ├── header.php                ← Common navbar
-│   └── footer.php                ← Common footer
-│
-└── 📁 admin/
-    ├── dashboard.php             ← Admin dashboard
-    ├── doctors.php               ← Doctor management (CRUD)
-    ├── patients.php              ← Patient management (CRUD)
-    └── appointments.php          ← Appointment management (CRUD)
+├── 📄 index.php                    ← Public home page
+├── 📄 login.php                    ← Admin login
+├── 📄 logout.php                   ← Session logout
+├── 📄 book_appointment.php         ← Public appointment booking
+├── 📄 .gitignore
+└── 📄 README.md
 ```
 
 ---
@@ -107,8 +102,8 @@ LifeCare-HMS/
 ## ⚙️ Installation
 
 ### Prerequisites
-- [XAMPP](https://www.apachefriends.org/) (Apache + MySQL + PHP)
-- Git
+- [XAMPP](https://www.apachefriends.org/) (Apache + MySQL + PHP 8.x)
+- [Git](https://git-scm.com/)
 
 ### Steps
 
@@ -118,12 +113,8 @@ git clone https://github.com/YOUR_USERNAME/LifeCare-HMS.git
 ```
 
 **2. Move to XAMPP's htdocs folder**
-```bash
-# Windows
-move LifeCare-HMS C:\Xampp\htdocs\HMS
-
-# Or simply copy the folder to:
-C:\Xampp\htdocs\HMS\
+```
+Move the cloned folder to:  C:\Xampp\htdocs\HMS\
 ```
 
 **3. Start XAMPP**
@@ -132,12 +123,7 @@ C:\Xampp\htdocs\HMS\
 
 **4. Import the Database**
 - Open `http://localhost/phpmyadmin`
-- Click **Import** → Choose `hospital.sql` → Click **Go**
-
-*Or via command line:*
-```bash
-mysql -u root -e "source C:/Xampp/htdocs/HMS/hospital.sql"
-```
+- Click **Import** → Choose `database/hospital.sql` → Click **Go**
 
 **5. Open the Website**
 
@@ -146,17 +132,18 @@ mysql -u root -e "source C:/Xampp/htdocs/HMS/hospital.sql"
 | 🏠 Home | `http://localhost/HMS/` |
 | 📅 Book Appointment | `http://localhost/HMS/book_appointment.php` |
 | 🔐 Admin Login | `http://localhost/HMS/login.php` |
+| 📊 Admin Dashboard | `http://localhost/HMS/backend/admin/dashboard.php` |
 
 ---
 
 ## 🔐 Default Admin Credentials
 
 ```
-Username: admin
-Password: admin123
+Username : admin
+Password : admin123
 ```
 
-> ⚠️ Change these after deployment for security.
+> ⚠️ Change these credentials after deployment for security.
 
 ---
 
@@ -164,14 +151,14 @@ Password: admin123
 
 **Database name:** `hospital_db`
 
-| Table | Columns |
-|-------|---------|
+| Table | Key Columns |
+|-------|------------|
 | `admin` | id, username, password, created_at |
 | `doctors` | doctor_id, name, department, phone, email, created_at |
 | `patients` | patient_id, name, age, gender, phone, address, created_at |
 | `appointments` | appointment_id, patient_id (FK), doctor_id (FK), appointment_date, appointment_time, status, created_at |
 
-> Foreign keys ensure referential integrity between appointments ↔ patients ↔ doctors.
+> Foreign keys maintain referential integrity between appointments ↔ patients ↔ doctors.
 
 ---
 
@@ -182,32 +169,33 @@ Password: admin123
 | Frontend | HTML5, CSS3, Vanilla JavaScript |
 | Backend | PHP 8.x (Procedural — no frameworks) |
 | Database | MySQL 8.x |
-| Server | Apache (via XAMPP) |
-| Auth | PHP Sessions + MD5 hashing |
-| Styling | Custom CSS (no Bootstrap / Tailwind) |
+| Server | Apache via XAMPP |
+| Auth | PHP Sessions + MD5 password hashing |
+| Styling | 100% Custom CSS (no Bootstrap / Tailwind) |
 
 ---
 
 ## 📚 Concepts Demonstrated
 
-This project demonstrates the following academic concepts:
-
-- ✅ **CRUD Operations** — Create, Read, Update, Delete via SQL
-- ✅ **PHP Sessions** — Secure admin authentication
-- ✅ **MySQL JOINs** — Appointments display patient + doctor names
-- ✅ **Foreign Keys** — Referential integrity across tables
-- ✅ **SQL Injection Prevention** — `mysqli_real_escape_string()`
-- ✅ **Responsive Design** — CSS Grid, Flexbox, media queries
-- ✅ **Form Validation** — Server-side PHP + client-side HTML5
-- ✅ **Modular Code** — Reusable includes (header, footer, db)
+| Concept | Where Used |
+|---------|-----------|
+| ✅ CRUD Operations | Doctors, Patients, Appointments pages |
+| ✅ PHP Sessions | Admin login/logout authentication |
+| ✅ SQL JOIN Queries | Appointments display (3-table join) |
+| ✅ Foreign Keys | appointments → patients, doctors |
+| ✅ SQL Injection Prevention | `mysqli_real_escape_string()` on all inputs |
+| ✅ Responsive Design | CSS Grid + Flexbox + media queries |
+| ✅ Form Validation | Server-side PHP + client-side HTML5 |
+| ✅ Modular Code | Separated frontend / backend / database |
+| ✅ Constants | `BASE_URL` in `db.php` for portable paths |
 
 ---
 
 ## 🎓 Academic Info
 
 - **Project Type:** BCA Semester-5 College Project
-- **Subject:** Web Technology / Database Management
-- **Language:** PHP (Procedural), SQL, HTML, CSS, JavaScript
+- **Subject:** Web Technology / Database Management Systems
+- **Stack:** PHP (Procedural), MySQL, HTML5, CSS3, JavaScript
 - **Server:** XAMPP (Apache + MySQL)
 
 ---
@@ -220,8 +208,8 @@ This project is open source and available under the [MIT License](LICENSE).
 
 <div align="center">
 
-Made with ❤️ for BCA Semester-5 | LifeCare Hospital Management System
+Made with ❤️ for BCA Semester-5 &nbsp;|&nbsp; LifeCare Hospital Management System
 
-⭐ **If this project helped you, please give it a star!** ⭐
+⭐ **Star this repo if it helped you!** ⭐
 
 </div>

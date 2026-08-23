@@ -1,0 +1,389 @@
+<?php
+// ============================================================
+// appointments.php  ─  Appointment Management (CRUD)
+// Location  : backend/admin/appointments.php
+// Project   : LifeCare Hospital Management System
+// ============================================================
+
+session_start();
+require_once '../config/db.php';
+
+// ── Auth Guard ───────────────────────────────────────────────
+if (!isset($_SESSION['admin_logged_in']) || $_SESSION['admin_logged_in'] !== true) {
+    header('Location: ' . BASE_URL . '/login.php');
+    exit();
+}
+
+$message  = '';
+$msg_type = 'success';
+
+// ── DELETE ───────────────────────────────────────────────────
+if (isset($_GET['delete']) && is_numeric($_GET['delete'])) {
+    $id = (int)$_GET['delete'];
+    mysqli_query($conn, "DELETE FROM appointments WHERE appointment_id = $id")
+        ? $message = '✅ Appointment deleted successfully!'
+        : [$message = '❌ Delete error: ' . mysqli_error($conn), $msg_type = 'danger'];
+}
+
+// ── ADD ──────────────────────────────────────────────────────
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['action'] ?? '') === 'add') {
+    $patient_id = (int)($_POST['patient_id']        ?? 0);
+    $doctor_id  = (int)($_POST['doctor_id']         ?? 0);
+    $date       = mysqli_real_escape_string($conn, $_POST['appointment_date'] ?? '');
+    $time       = mysqli_real_escape_string($conn, $_POST['appointment_time'] ?? '');
+    $status     = mysqli_real_escape_string($conn, $_POST['status']           ?? 'Pending');
+
+    if (!$patient_id || !$doctor_id || !$date || !$time) {
+        $message  = '⚠️ All fields are required.';
+        $msg_type = 'warning';
+    } else {
+        // Duplicate slot check
+        $dup = mysqli_query($conn,
+            "SELECT appointment_id FROM appointments
+             WHERE doctor_id = $doctor_id AND appointment_date = '$date' AND appointment_time = '$time'
+             LIMIT 1"
+        );
+        if (mysqli_num_rows($dup) > 0) {
+            $message  = '⚠️ This doctor already has an appointment at that date &amp; time.';
+            $msg_type = 'warning';
+        } else {
+            mysqli_query($conn,
+                "INSERT INTO appointments (patient_id, doctor_id, appointment_date,
+                                           appointment_time, status)
+                 VALUES ($patient_id, $doctor_id, '$date', '$time', '$status')"
+            )
+                ? $message = '✅ Appointment booked successfully!'
+                : [$message = '❌ Insert error: ' . mysqli_error($conn), $msg_type = 'danger'];
+        }
+    }
+}
+
+// ── EDIT ─────────────────────────────────────────────────────
+if ($_SERVER['REQUEST_METHOD'] === 'POST' && ($_POST['action'] ?? '') === 'edit') {
+    $appt_id    = (int)$_POST['appointment_id'];
+    $patient_id = (int)($_POST['patient_id']        ?? 0);
+    $doctor_id  = (int)($_POST['doctor_id']         ?? 0);
+    $date       = mysqli_real_escape_string($conn, $_POST['appointment_date'] ?? '');
+    $time       = mysqli_real_escape_string($conn, $_POST['appointment_time'] ?? '');
+    $status     = mysqli_real_escape_string($conn, $_POST['status']           ?? 'Pending');
+
+    if (!$patient_id || !$doctor_id || !$date || !$time) {
+        $message  = '⚠️ All fields are required.';
+        $msg_type = 'warning';
+    } else {
+        mysqli_query($conn,
+            "UPDATE appointments
+             SET patient_id=$patient_id, doctor_id=$doctor_id,
+                 appointment_date='$date', appointment_time='$time', status='$status'
+             WHERE appointment_id = $appt_id"
+        )
+            ? $message = '✅ Appointment updated successfully!'
+            : [$message = '❌ Update error: ' . mysqli_error($conn), $msg_type = 'danger'];
+    }
+}
+
+// ── Fetch appointments (JOIN) ─────────────────────────────────
+$appts_sql = "
+    SELECT a.appointment_id, a.appointment_date, a.appointment_time, a.status,
+           a.patient_id, a.doctor_id,
+           p.name AS patient_name,
+           d.name AS doctor_name,
+           d.department
+    FROM   appointments a
+    JOIN   patients p ON a.patient_id = p.patient_id
+    JOIN   doctors  d ON a.doctor_id  = d.doctor_id
+    ORDER BY a.appointment_date DESC, a.appointment_time DESC
+";
+$appointments = mysqli_query($conn, $appts_sql);
+
+// Dropdown data
+$patients_q  = mysqli_query($conn, "SELECT patient_id, name FROM patients ORDER BY name ASC");
+$patients_arr = [];
+while ($p = mysqli_fetch_assoc($patients_q)) $patients_arr[] = $p;
+
+$doctors_q  = mysqli_query($conn, "SELECT doctor_id, name, department FROM doctors ORDER BY name ASC");
+$doctors_arr = [];
+while ($d = mysqli_fetch_assoc($doctors_q)) $doctors_arr[] = $d;
+
+$pageTitle  = 'Appointment Management';
+$activePage = 'appointments';
+require_once '../includes/header.php';
+?>
+
+<div class="admin-wrapper">
+
+    <!-- SIDEBAR -->
+    <aside class="sidebar">
+        <div class="sidebar-logo">
+            <div style="font-size:2rem;">🏥</div>
+            <div class="logo-text">Admin Panel</div>
+            <div class="logo-sub">LifeCare HMS</div>
+        </div>
+        <ul class="sidebar-nav">
+            <li><a href="<?= BASE_URL ?>/backend/admin/dashboard.php"   ><span class="nav-icon">📊</span> Dashboard</a></li>
+            <li><a href="<?= BASE_URL ?>/backend/admin/doctors.php"     ><span class="nav-icon">👨‍⚕️</span> Doctors</a></li>
+            <li><a href="<?= BASE_URL ?>/backend/admin/patients.php"    ><span class="nav-icon">🧑‍🤝‍🧑</span> Patients</a></li>
+            <li><a href="<?= BASE_URL ?>/backend/admin/appointments.php" class="active"><span class="nav-icon">📅</span> Appointments</a></li>
+            <li style="margin-top:20px;border-top:1px solid rgba(255,255,255,.15);padding-top:20px;">
+                <a href="<?= BASE_URL ?>/logout.php" style="color:rgba(255,180,180,.85);">
+                    <span class="nav-icon">🚪</span> Logout
+                </a>
+            </li>
+        </ul>
+    </aside>
+
+    <main class="admin-content">
+
+        <div class="page-header">
+            <div class="page-title">
+                <div class="breadcrumb">
+                    <a href="<?= BASE_URL ?>/backend/admin/dashboard.php">Dashboard</a>
+                    <span>›</span><span>Appointment Management</span>
+                </div>
+                <h1>📅 Appointment Management</h1>
+                <p>Add, view, edit, and delete appointment records</p>
+            </div>
+            <?php if ($patients_arr && $doctors_arr): ?>
+                <button onclick="openModal('addApptModal')" class="btn btn-primary">
+                    ➕ Book Appointment
+                </button>
+            <?php else: ?>
+                <span class="badge badge-warning" style="padding:10px 18px;font-size:.85rem;">
+                    ⚠️ Add patients &amp; doctors first
+                </span>
+            <?php endif; ?>
+        </div>
+
+        <?php if ($message): ?>
+            <div class="alert alert-<?= $msg_type ?>"><?= $message ?></div>
+        <?php endif; ?>
+
+        <?php if (!$patients_arr || !$doctors_arr): ?>
+            <div class="alert alert-warning">
+                ⚠️ To book appointments, please first
+                <?php if (!$patients_arr): ?>
+                    <a href="<?= BASE_URL ?>/backend/admin/patients.php">add patients</a>
+                <?php endif; ?>
+                <?php if (!$patients_arr && !$doctors_arr): ?> and <?php endif; ?>
+                <?php if (!$doctors_arr): ?>
+                    <a href="<?= BASE_URL ?>/backend/admin/doctors.php">add doctors</a>
+                <?php endif; ?>.
+            </div>
+        <?php endif; ?>
+
+        <!-- Appointments Table -->
+        <div class="table-card fade-in">
+            <div class="table-card-header">
+                <h3>📋 All Appointments (<?= mysqli_num_rows($appointments) ?>)</h3>
+                <?php if ($patients_arr && $doctors_arr): ?>
+                    <button onclick="openModal('addApptModal')"
+                            class="btn btn-primary btn-sm">+ Book Appointment</button>
+                <?php endif; ?>
+            </div>
+            <div class="table-wrapper">
+                <?php if (mysqli_num_rows($appointments) > 0): ?>
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>ID</th><th>Patient</th><th>Doctor</th><th>Department</th>
+                                <th>Date</th><th>Time</th><th>Status</th><th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <?php while ($a = mysqli_fetch_assoc($appointments)): ?>
+                                <tr>
+                                    <td>#<?= $a['appointment_id'] ?></td>
+                                    <td>👤 <?= htmlspecialchars($a['patient_name']) ?></td>
+                                    <td>👨‍⚕️ <?= htmlspecialchars($a['doctor_name']) ?></td>
+                                    <td><span class="badge badge-teal"><?= htmlspecialchars($a['department']) ?></span></td>
+                                    <td>📅 <?= date('d M Y', strtotime($a['appointment_date'])) ?></td>
+                                    <td>⏰ <?= date('h:i A', strtotime($a['appointment_time'])) ?></td>
+                                    <td>
+                                        <?php
+                                        $s = $a['status'];
+                                        if ($s === 'Confirmed')
+                                            echo '<span class="badge badge-success">✅ Confirmed</span>';
+                                        elseif ($s === 'Pending')
+                                            echo '<span class="badge badge-warning">⏳ Pending</span>';
+                                        else
+                                            echo '<span class="badge badge-danger">❌ Cancelled</span>';
+                                        ?>
+                                    </td>
+                                    <td style="white-space:nowrap;">
+                                        <button onclick="openEditModal(
+                                            '<?= $a['appointment_id'] ?>',
+                                            '<?= $a['patient_id'] ?>',
+                                            '<?= $a['doctor_id'] ?>',
+                                            '<?= $a['appointment_date'] ?>',
+                                            '<?= $a['appointment_time'] ?>',
+                                            '<?= $a['status'] ?>'
+                                        )" class="btn btn-warning btn-sm">✏️ Edit</button>
+
+                                        <a href="?delete=<?= $a['appointment_id'] ?>"
+                                           class="btn btn-danger btn-sm"
+                                           onclick="return confirm('Delete this appointment?')">
+                                            🗑️ Delete
+                                        </a>
+                                    </td>
+                                </tr>
+                            <?php endwhile; ?>
+                        </tbody>
+                    </table>
+                <?php else: ?>
+                    <div class="empty-state">
+                        <div class="empty-icon">📅</div>
+                        <p>No appointments found.
+                            <?php if ($patients_arr && $doctors_arr): ?>
+                                <a href="#" onclick="openModal('addApptModal')">Book the first one</a>
+                            <?php endif; ?>
+                        </p>
+                    </div>
+                <?php endif; ?>
+            </div>
+        </div>
+    </main>
+</div>
+
+<!-- ── ADD APPOINTMENT MODAL ───────────────────────────────── -->
+<div class="modal-overlay" id="addApptModal">
+    <div class="modal">
+        <div class="modal-header">
+            <h3>📅 Book New Appointment</h3>
+            <button class="modal-close" onclick="closeModal('addApptModal')">✕</button>
+        </div>
+        <form method="POST" action="<?= BASE_URL ?>/backend/admin/appointments.php">
+            <input type="hidden" name="action" value="add">
+
+            <div class="form-group">
+                <label for="add_patient">👤 Select Patient</label>
+                <select id="add_patient" name="patient_id" class="form-control" required>
+                    <option value="">-- Select Patient --</option>
+                    <?php foreach ($patients_arr as $p): ?>
+                        <option value="<?= $p['patient_id'] ?>">
+                            #<?= $p['patient_id'] ?> – <?= htmlspecialchars($p['name']) ?>
+                        </option>
+                    <?php endforeach; ?>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="add_doctor">👨‍⚕️ Select Doctor</label>
+                <select id="add_doctor" name="doctor_id" class="form-control" required>
+                    <option value="">-- Select Doctor --</option>
+                    <?php foreach ($doctors_arr as $d): ?>
+                        <option value="<?= $d['doctor_id'] ?>">
+                            <?= htmlspecialchars($d['name']) ?>
+                            (<?= htmlspecialchars($d['department']) ?>)
+                        </option>
+                    <?php endforeach; ?>
+                </select>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="add_date">📅 Date</label>
+                    <input type="date" id="add_date" name="appointment_date"
+                           class="form-control" min="<?= date('Y-m-d') ?>" required>
+                </div>
+                <div class="form-group">
+                    <label for="add_time">⏰ Time</label>
+                    <input type="time" id="add_time" name="appointment_time"
+                           class="form-control" required>
+                </div>
+            </div>
+            <div class="form-group">
+                <label for="add_status">📌 Status</label>
+                <select id="add_status" name="status" class="form-control">
+                    <option value="Pending">⏳ Pending</option>
+                    <option value="Confirmed">✅ Confirmed</option>
+                    <option value="Cancelled">❌ Cancelled</option>
+                </select>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-outline"
+                        onclick="closeModal('addApptModal')">Cancel</button>
+                <button type="submit" class="btn btn-primary">💾 Book Appointment</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<!-- ── EDIT APPOINTMENT MODAL ──────────────────────────────── -->
+<div class="modal-overlay" id="editApptModal">
+    <div class="modal">
+        <div class="modal-header">
+            <h3>✏️ Edit Appointment</h3>
+            <button class="modal-close" onclick="closeModal('editApptModal')">✕</button>
+        </div>
+        <form method="POST" action="<?= BASE_URL ?>/backend/admin/appointments.php">
+            <input type="hidden" name="action"         value="edit">
+            <input type="hidden" name="appointment_id" id="edit_appt_id">
+
+            <div class="form-group">
+                <label for="edit_patient">👤 Select Patient</label>
+                <select id="edit_patient" name="patient_id" class="form-control" required>
+                    <option value="">-- Select Patient --</option>
+                    <?php foreach ($patients_arr as $p): ?>
+                        <option value="<?= $p['patient_id'] ?>">
+                            #<?= $p['patient_id'] ?> – <?= htmlspecialchars($p['name']) ?>
+                        </option>
+                    <?php endforeach; ?>
+                </select>
+            </div>
+            <div class="form-group">
+                <label for="edit_doctor">👨‍⚕️ Select Doctor</label>
+                <select id="edit_doctor" name="doctor_id" class="form-control" required>
+                    <option value="">-- Select Doctor --</option>
+                    <?php foreach ($doctors_arr as $d): ?>
+                        <option value="<?= $d['doctor_id'] ?>">
+                            <?= htmlspecialchars($d['name']) ?>
+                            (<?= htmlspecialchars($d['department']) ?>)
+                        </option>
+                    <?php endforeach; ?>
+                </select>
+            </div>
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="edit_date">📅 Date</label>
+                    <input type="date" id="edit_date" name="appointment_date"
+                           class="form-control" required>
+                </div>
+                <div class="form-group">
+                    <label for="edit_time">⏰ Time</label>
+                    <input type="time" id="edit_time" name="appointment_time"
+                           class="form-control" required>
+                </div>
+            </div>
+            <div class="form-group">
+                <label for="edit_status">📌 Status</label>
+                <select id="edit_status" name="status" class="form-control">
+                    <option value="Pending">⏳ Pending</option>
+                    <option value="Confirmed">✅ Confirmed</option>
+                    <option value="Cancelled">❌ Cancelled</option>
+                </select>
+            </div>
+            <div class="modal-footer">
+                <button type="button" class="btn btn-outline"
+                        onclick="closeModal('editApptModal')">Cancel</button>
+                <button type="submit" class="btn btn-warning">💾 Update Appointment</button>
+            </div>
+        </form>
+    </div>
+</div>
+
+<script src="<?= BASE_URL ?>/frontend/js/main.js"></script>
+<script>
+function openEditModal(apptId, patientId, doctorId, date, time, status) {
+    document.getElementById('edit_appt_id').value = apptId;
+    document.getElementById('edit_date').value    = date;
+    document.getElementById('edit_time').value    = time;
+    setSelectValue('edit_patient', patientId);
+    setSelectValue('edit_doctor',  doctorId);
+    setSelectValue('edit_status',  status);
+    openModal('editApptModal');
+}
+
+<?php if (isset($_GET['action']) && $_GET['action'] === 'add'): ?>
+window.addEventListener('DOMContentLoaded', () => openModal('addApptModal'));
+<?php endif; ?>
+</script>
+
+<?php require_once '../includes/footer.php'; ?>
