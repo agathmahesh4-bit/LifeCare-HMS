@@ -1,0 +1,356 @@
+================================================================================
+       SOFTWARE REQUIREMENTS SPECIFICATION (SRS)
+       LifeCare Hospital Management System (HMS)
+       BCA Semester-5 Academic Project
+================================================================================
+
+Document Type   : Software Requirements Specification (SRS)
+Project Title   : LifeCare Hospital Management System
+Technology      : PHP, MySQL, HTML5, CSS3, JavaScript
+Version         : 1.0  |  August 2026
+GitHub Repo     : github.com/agathmahesh4-bit/LifeCare-HMS
+
+================================================================================
+TABLE OF CONTENTS
+================================================================================
+ 1. Introduction
+    1.1  Purpose of the Document
+    1.2  Project Scope
+    1.3  Definitions & Abbreviations
+ 2. Overall System Description
+    2.1  Product Perspective
+    2.2  Product Features
+    2.3  User Classes
+    2.4  Operating Environment
+    2.5  Constraints & Assumptions
+ 3. Functional Requirements
+    3.1  Public Website Module
+    3.2  Admin Authentication Module
+    3.3  Doctor Management Module
+    3.4  Patient Management Module
+    3.5  Appointment Management Module
+ 4. Non-Functional Requirements
+ 5. System Architecture & Data Flow
+ 6. Database Design
+ 7. Project Folder Structure
+ 8. Technology Stack
+ 9. Academic Concepts Demonstrated
+10. Conclusion
+
+================================================================================
+1. INTRODUCTION
+================================================================================
+
+1.1 Purpose of the Document
+----------------------------
+This Software Requirements Specification (SRS) describes the complete functional
+and non-functional requirements for the LifeCare Hospital Management System (HMS)
+— a web-based application developed as a BCA Semester-5 academic project.
+
+The document is intended for faculty, evaluators, and developers who wish to
+understand the system's scope, features, and technical design.
+
+1.2 Project Scope
+------------------
+LifeCare HMS digitizes core hospital operations. It provides:
+
+  PUBLIC SIDE:
+  - A website for patients to view doctor info and book appointments online
+  - No registration required for visitors
+
+  ADMIN SIDE:
+  - A secure admin panel for hospital staff
+  - Full CRUD operations for Doctors, Patients, and Appointments
+
+Built entirely with Core PHP (Procedural) and MySQL — no frameworks used —
+making it easy to understand and explain during a viva examination.
+
+1.3 Definitions & Abbreviations
+---------------------------------
+  HMS      - Hospital Management System
+  SRS      - Software Requirements Specification
+  CRUD     - Create, Read, Update, Delete
+  PHP      - Hypertext Preprocessor (server-side language)
+  MySQL    - Open-source relational database
+  XAMPP    - Apache + MySQL + PHP local server package
+  SQL      - Structured Query Language
+  FK       - Foreign Key (database constraint)
+  OPD      - Outpatient Department
+  BASE_URL - Global PHP constant for the project root URL
+  MD5      - Message Digest 5 (hashing algorithm for passwords)
+
+================================================================================
+2. OVERALL SYSTEM DESCRIPTION
+================================================================================
+
+2.1 Product Perspective
+------------------------
+LifeCare HMS is a standalone web application running on XAMPP (or any PHP-MySQL
+host). It replaces manual paper-based hospital records with a fast, accurate,
+and accessible digital system.
+
+2.2 Product Features
+----------------------
+  MODULE                | KEY FEATURES
+  ----------------------|----------------------------------------------------
+  Public Website        | Home, About, Doctor Directory, Gallery, Booking, Contact
+  Admin Login           | Session auth, MD5 hashing, auto-redirect
+  Admin Dashboard       | Live stats, recent appointments table
+  Doctor Management     | Add/View/Edit/Delete, modal forms, department dropdown
+  Patient Management    | Add/View/Edit/Delete, gender/age/address fields
+  Appointment Mgmt      | Book/Edit/Cancel, status tracking, duplicate prevention
+
+2.3 User Classes
+-----------------
+  USER TYPE       | ACCESS
+  ----------------|------------------------------------------
+  Public Visitor  | View doctors, book appointments (no login)
+  Admin           | Full CRUD on all records (login required)
+
+2.4 Operating Environment
+--------------------------
+  Web Server   : Apache via XAMPP (or any PHP host)
+  Language     : PHP 7.4+ (tested on PHP 8.x)
+  Database     : MySQL 5.7+ (tested on MySQL 8.x)
+  Browser      : Chrome, Firefox, Edge (modern versions)
+  OS           : Windows 10/11 (any OS for hosting)
+
+2.5 Constraints & Assumptions
+-------------------------------
+  - Uses Procedural PHP only (no Laravel, CodeIgniter etc.)
+  - No CSS frameworks (no Bootstrap, Tailwind etc.)
+  - Passwords stored as MD5 hash
+  - Project folder must be at: C:\Xampp\htdocs\HMS\
+  - Database must be named: hospital_db
+  - One admin account is assumed
+
+================================================================================
+3. FUNCTIONAL REQUIREMENTS
+================================================================================
+
+3.1 Public Website Module
+--------------------------
+  FR-01  Display home page: hero, live stats, about, gallery, doctors, services, contact
+  FR-02  Show all doctors from DB with name, department, phone, email as cards
+  FR-03  Provide public appointment booking form (no login needed)
+  FR-04  Display photo gallery of hospital facilities
+  FR-05  Show OPD timings, tips, and emergency contact on booking page
+
+3.2 Admin Authentication Module
+---------------------------------
+  FR-06  Provide login page with username and password fields
+  FR-07  Validate credentials against DB using MD5-hashed passwords
+  FR-08  Create PHP session on successful login, redirect to dashboard
+  FR-09  All admin pages check session; redirect unauthenticated users to login
+  FR-10  Destroy session and redirect to login on logout
+
+3.3 Doctor Management Module
+------------------------------
+  FR-11  Admin can add doctor: Name, Department, Phone, Email
+  FR-12  Admin can view all doctors in a table
+  FR-13  Admin can edit any doctor via modal form
+  FR-14  Admin can delete a doctor (only if no linked appointments)
+  FR-15  System prevents deletion if appointments exist — shows warning
+
+3.4 Patient Management Module
+-------------------------------
+  FR-16  Admin can add patient: Name, Age, Gender, Phone, Address
+  FR-17  Admin can view all patients
+  FR-18  Admin can edit any patient's details
+  FR-19  Admin can delete patient (only if no linked appointments)
+  FR-20  Public booking auto-registers new patients; recognises returning by phone
+
+3.5 Appointment Management Module
+-----------------------------------
+  FR-21  Admin can book appointment: Patient + Doctor + Date + Time + Status
+  FR-22  System prevents duplicate: same doctor + same date + same time
+  FR-23  Status options: Pending / Confirmed / Cancelled
+  FR-24  Admin can edit or delete any appointment
+  FR-25  Dashboard shows last 5 appointments
+
+================================================================================
+4. NON-FUNCTIONAL REQUIREMENTS
+================================================================================
+
+  CATEGORY        | REQ ID | REQUIREMENT
+  ----------------|--------|-----------------------------------------------
+  Security        | NFR-01 | Admin pages protected by session authentication
+  Security        | NFR-02 | All inputs sanitised with mysqli_real_escape_string()
+  Security        | NFR-03 | Passwords stored as MD5 hash (never plain text)
+  Performance     | NFR-04 | Pages load within 2 seconds on local XAMPP
+  Usability       | NFR-05 | UI responsive on desktop, tablet, mobile
+  Usability       | NFR-06 | Clear success/error messages for every action
+  Maintainability | NFR-07 | Code well-commented; clean folder structure
+  Maintainability | NFR-08 | Header/footer as reusable includes; CSS in separate file
+  Data Integrity  | NFR-09 | Foreign keys maintain relational integrity
+  Compatibility   | NFR-10 | Works on Chrome, Firefox, and Edge
+
+================================================================================
+5. SYSTEM ARCHITECTURE & DATA FLOW
+================================================================================
+
+3-TIER ARCHITECTURE:
+  [Presentation Tier]  <-->  [Logic Tier]  <-->  [Data Tier]
+   HTML5, CSS3, JS           PHP (backend/)       MySQL (hospital_db)
+   (frontend/ folder)        (backend/ folder)    (database/ folder)
+
+PUBLIC USER FLOW:
+  Visitor → index.php → MySQL Query → HTML Rendered → User Sees Page
+  Visitor → Fills Booking Form → book_appointment.php → INSERT → Success
+
+ADMIN FLOW:
+  Admin → login.php → PHP Validates → Session Created → Dashboard
+  Admin → CRUD Action → Auth Check → SQL Query → Alert & Page Refresh
+
+================================================================================
+6. DATABASE DESIGN
+================================================================================
+
+Database Name  : hospital_db
+Total Tables   : 4
+Character Set  : utf8
+
+TABLE: admin
+  Column      | Type         | Constraints
+  ------------|--------------|----------------------------------
+  id          | INT(11)      | PRIMARY KEY, AUTO_INCREMENT
+  username    | VARCHAR(50)  | NOT NULL, UNIQUE
+  password    | VARCHAR(255) | NOT NULL (MD5 hash)
+  created_at  | TIMESTAMP    | DEFAULT CURRENT_TIMESTAMP
+
+TABLE: doctors
+  Column      | Type         | Constraints
+  ------------|--------------|----------------------------------
+  doctor_id   | INT(11)      | PRIMARY KEY, AUTO_INCREMENT
+  name        | VARCHAR(100) | NOT NULL
+  department  | VARCHAR(100) | NOT NULL
+  phone       | VARCHAR(15)  | NOT NULL
+  email       | VARCHAR(100) | NOT NULL
+  created_at  | TIMESTAMP    | DEFAULT CURRENT_TIMESTAMP
+
+TABLE: patients
+  Column      | Type         | Constraints
+  ------------|--------------|----------------------------------
+  patient_id  | INT(11)      | PRIMARY KEY, AUTO_INCREMENT
+  name        | VARCHAR(100) | NOT NULL
+  age         | INT(3)       | NOT NULL
+  gender      | ENUM         | NOT NULL (Male/Female/Other)
+  phone       | VARCHAR(15)  | NOT NULL (used as unique identifier)
+  address     | TEXT         | NOT NULL
+  created_at  | TIMESTAMP    | DEFAULT CURRENT_TIMESTAMP
+
+TABLE: appointments
+  Column           | Type      | Constraints
+  -----------------|-----------|--------------------------------------------
+  appointment_id   | INT(11)   | PRIMARY KEY, AUTO_INCREMENT
+  patient_id       | INT(11)   | NOT NULL, FOREIGN KEY → patients.patient_id
+  doctor_id        | INT(11)   | NOT NULL, FOREIGN KEY → doctors.doctor_id
+  appointment_date | DATE      | NOT NULL
+  appointment_time | TIME      | NOT NULL
+  status           | ENUM      | DEFAULT 'Pending' (Pending/Confirmed/Cancelled)
+  created_at       | TIMESTAMP | DEFAULT CURRENT_TIMESTAMP
+
+RELATIONSHIPS:
+  - appointments.patient_id → patients.patient_id  (Many appointments : 1 patient)
+  - appointments.doctor_id  → doctors.doctor_id    (Many appointments : 1 doctor)
+
+================================================================================
+7. PROJECT FOLDER STRUCTURE
+================================================================================
+
+HMS/
+|
+|-- frontend/                     (All UI / client-side assets)
+|   |-- css/
+|   |   `-- style.css             (Custom blue/white theme, responsive)
+|   |-- js/
+|   |   `-- main.js               (Modal helpers, auto-hide alerts)
+|   `-- images/
+|       |-- hospital_exterior.jpg
+|       |-- hospital_reception.jpg
+|       |-- hospital_operation.jpg
+|       |-- hospital_patient_room.jpg
+|       `-- doctor_consulting.jpg
+|
+|-- backend/                      (All server-side PHP)
+|   |-- config/
+|   |   `-- db.php                (DB connection + BASE_URL constant)
+|   |-- includes/
+|   |   |-- header.php            (Common navigation bar)
+|   |   `-- footer.php            (Common footer)
+|   `-- admin/
+|       |-- dashboard.php         (Live stats & recent appointments)
+|       |-- doctors.php           (Doctor CRUD with modals)
+|       |-- patients.php          (Patient CRUD with modals)
+|       `-- appointments.php      (Appointment CRUD with JOIN queries)
+|
+|-- database/
+|   `-- hospital.sql              (Schema + seed data — import first)
+|
+|-- index.php                     (Public home page)
+|-- login.php                     (Admin login)
+|-- logout.php                    (Session logout)
+|-- book_appointment.php          (Public appointment booking)
+|-- SRS_LifeCare_HMS.html         (This SRS document — printable PDF)
+|-- README.md                     (GitHub documentation)
+`-- .gitignore                    (Git ignore rules)
+
+================================================================================
+8. TECHNOLOGY STACK
+================================================================================
+
+  LAYER           | TECHNOLOGY          | PURPOSE
+  ----------------|---------------------|-------------------------------------
+  Frontend        | HTML5               | Page structure and markup
+  Frontend        | CSS3 (Custom)       | Styling, responsive layout, animations
+  Frontend        | JavaScript (ES6)    | Modals, alerts, form interaction
+  Backend         | PHP 8.x (Procedural)| Logic, sessions, form handling
+  Database        | MySQL 8.x           | Data storage, CRUD, relationships
+  Server          | Apache (XAMPP)      | Local web server
+  Version Control | Git + GitHub        | Code management and hosting
+
+  NOTE: No PHP frameworks (Laravel/CodeIgniter) and no CSS frameworks
+  (Bootstrap/Tailwind) are used. All code is written from scratch.
+
+================================================================================
+9. ACADEMIC CONCEPTS DEMONSTRATED
+================================================================================
+
+  CONCEPT                   | WHERE USED
+  --------------------------|-----------------------------------------------
+  CRUD Operations           | Doctors, Patients, Appointments pages
+  SQL JOIN Queries          | Appointments (3-table join)
+  Foreign Keys              | appointments -> patients, doctors
+  PHP Sessions              | Admin login/logout authentication
+  SQL Injection Prevention  | mysqli_real_escape_string() on all inputs
+  MD5 Password Hashing      | Admin login verification
+  Responsive Web Design     | CSS Grid + Flexbox + media queries
+  Modular Programming       | Reusable includes (header, footer, db)
+  Client-side Validation    | HTML5 required/min/max/type attributes
+  Server-side Validation    | PHP checks with error messages
+  Global Constants          | BASE_URL constant in db.php
+  Separation of Concerns    | frontend/ vs backend/ vs database/ folders
+
+================================================================================
+10. CONCLUSION
+================================================================================
+
+The LifeCare Hospital Management System is a comprehensive, well-structured,
+and fully functional web application demonstrating core full-stack web development
+skills using PHP and MySQL.
+
+The project successfully meets all BCA Semester-5 requirements while being
+structured professionally enough for real-world deployment.
+
+  PROJECT HIGHLIGHTS:
+  - 17 PHP files in a clean frontend/backend/database structure
+  - 4 MySQL tables with proper foreign key relationships
+  - 5 real hospital facility photos in a responsive gallery
+  - Public booking system requiring no user registration
+  - 100% custom CSS — no Bootstrap or Tailwind
+  - Available on GitHub: github.com/agathmahesh4-bit/LifeCare-HMS
+
+================================================================================
+               End of Software Requirements Specification
+         LifeCare Hospital Management System | BCA Semester-5 | Aug 2026
+================================================================================

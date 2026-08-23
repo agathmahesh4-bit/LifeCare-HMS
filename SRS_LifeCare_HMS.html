@@ -1,0 +1,972 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SRS – LifeCare Hospital Management System</title>
+<style>
+  /* ── Print & Screen styles ── */
+  @import url('https://fonts.googleapis.com/css2?family=Times+New+Roman&family=Arial&display=swap');
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  body {
+    font-family: 'Arial', 'Helvetica', sans-serif;
+    font-size: 12pt;
+    color: #1a1a1a;
+    background: #f5f5f5;
+    line-height: 1.7;
+  }
+
+  /* Page wrapper */
+  .page {
+    width: 210mm;
+    min-height: 297mm;
+    margin: 20px auto;
+    background: white;
+    padding: 25mm 20mm 20mm 25mm;
+    box-shadow: 0 4px 20px rgba(0,0,0,0.15);
+  }
+
+  /* ── Cover Page ── */
+  .cover {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 250mm;
+    text-align: center;
+    border: 3px double #1a73e8;
+    padding: 30px;
+    margin-bottom: 0;
+  }
+
+  .cover-logo {
+    font-size: 60px;
+    margin-bottom: 10px;
+  }
+
+  .cover-uni {
+    font-size: 14pt;
+    font-weight: bold;
+    color: #1a73e8;
+    margin-bottom: 6px;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+  }
+
+  .cover-dept {
+    font-size: 11pt;
+    color: #555;
+    margin-bottom: 30px;
+  }
+
+  .cover-line {
+    width: 100%;
+    height: 2px;
+    background: linear-gradient(to right, #1a73e8, #0097a7);
+    margin: 16px 0;
+  }
+
+  .cover-doc-type {
+    font-size: 11pt;
+    color: #555;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    margin-bottom: 8px;
+  }
+
+  .cover-title {
+    font-size: 22pt;
+    font-weight: bold;
+    color: #1a1a1a;
+    margin-bottom: 6px;
+  }
+
+  .cover-subtitle {
+    font-size: 13pt;
+    color: #1a73e8;
+    font-style: italic;
+    margin-bottom: 30px;
+  }
+
+  .cover-info-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 30px;
+    font-size: 11pt;
+  }
+
+  .cover-info-table td {
+    padding: 8px 14px;
+    border: 1px solid #ddd;
+  }
+
+  .cover-info-table td:first-child {
+    font-weight: bold;
+    background: #f0f4ff;
+    width: 40%;
+    color: #1a73e8;
+    text-align: right;
+  }
+
+  .cover-info-table td:last-child {
+    text-align: left;
+    color: #333;
+  }
+
+  /* ── Section pages ── */
+  .section-page {
+    padding-top: 10px;
+    page-break-before: always;
+  }
+
+  /* ── Header bar on each section ── */
+  .section-header-bar {
+    background: linear-gradient(135deg, #1a73e8, #0097a7);
+    color: white;
+    padding: 10px 16px;
+    border-radius: 6px;
+    margin-bottom: 20px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .section-header-bar h2 {
+    font-size: 14pt;
+    font-weight: bold;
+  }
+
+  .section-num {
+    background: rgba(255,255,255,0.25);
+    padding: 2px 10px;
+    border-radius: 20px;
+    font-size: 10pt;
+    font-weight: bold;
+  }
+
+  /* ── Headings ── */
+  h3 {
+    font-size: 12pt;
+    color: #1a73e8;
+    margin: 18px 0 8px;
+    padding-bottom: 4px;
+    border-bottom: 1px solid #e0e8ff;
+  }
+
+  h4 {
+    font-size: 11pt;
+    color: #333;
+    margin: 14px 0 6px;
+    font-weight: bold;
+  }
+
+  p { margin-bottom: 10px; text-align: justify; }
+
+  /* ── Table of Contents ── */
+  .toc-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+  }
+
+  .toc-table tr { border-bottom: 1px dotted #ccc; }
+  .toc-table tr:hover { background: #f8f9ff; }
+
+  .toc-table td {
+    padding: 7px 6px;
+    font-size: 11pt;
+  }
+
+  .toc-table td:first-child { color: #1a73e8; font-weight: bold; width: 60px; }
+  .toc-table td:last-child  { text-align: right; color: #999; width: 50px; }
+
+  /* ── Data Tables ── */
+  table.data-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 12px 0 18px;
+    font-size: 11pt;
+  }
+
+  table.data-table th {
+    background: #1a73e8;
+    color: white;
+    padding: 8px 10px;
+    text-align: left;
+    font-size: 10.5pt;
+  }
+
+  table.data-table td {
+    padding: 7px 10px;
+    border: 1px solid #dde;
+    vertical-align: top;
+  }
+
+  table.data-table tr:nth-child(even) td { background: #f7f9ff; }
+
+  /* ── Lists ── */
+  ul, ol {
+    margin: 8px 0 12px 22px;
+  }
+  li { margin-bottom: 5px; }
+
+  /* ── Info boxes ── */
+  .info-box {
+    background: #f0f4ff;
+    border-left: 4px solid #1a73e8;
+    padding: 12px 16px;
+    border-radius: 0 6px 6px 0;
+    margin: 14px 0;
+    font-size: 11pt;
+  }
+
+  .info-box.green { background: #f0fff4; border-color: #2e7d32; }
+  .info-box.orange { background: #fff8f0; border-color: #f57c00; }
+
+  /* ── Footer on each page ── */
+  .doc-footer {
+    text-align: center;
+    font-size: 9pt;
+    color: #aaa;
+    margin-top: 30px;
+    padding-top: 10px;
+    border-top: 1px solid #eee;
+  }
+
+  /* ── Diagram ── */
+  .diagram-box {
+    border: 2px solid #1a73e8;
+    border-radius: 8px;
+    padding: 20px;
+    text-align: center;
+    margin: 16px 0;
+    background: #f8faff;
+    font-size: 10pt;
+  }
+
+  .flow-row {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin: 8px 0;
+  }
+
+  .flow-box {
+    background: #1a73e8;
+    color: white;
+    padding: 8px 16px;
+    border-radius: 6px;
+    font-size: 10pt;
+    font-weight: bold;
+  }
+
+  .flow-box.green  { background: #2e7d32; }
+  .flow-box.teal   { background: #0097a7; }
+  .flow-box.orange { background: #f57c00; }
+  .flow-box.gray   { background: #555; }
+
+  .flow-arrow { color: #1a73e8; font-size: 16pt; font-weight: bold; }
+
+  /* ── Print media ── */
+  @media print {
+    body { background: white; }
+    .page {
+      margin: 0;
+      padding: 20mm 18mm 18mm 22mm;
+      box-shadow: none;
+      width: 100%;
+    }
+    .no-print { display: none; }
+    .section-page { page-break-before: always; }
+    h3 { page-break-after: avoid; }
+  }
+
+  /* Print button */
+  .print-btn {
+    position: fixed;
+    bottom: 30px;
+    right: 30px;
+    background: #1a73e8;
+    color: white;
+    border: none;
+    padding: 14px 24px;
+    border-radius: 30px;
+    font-size: 13pt;
+    cursor: pointer;
+    box-shadow: 0 4px 16px rgba(26,115,232,0.4);
+    z-index: 999;
+  }
+  .print-btn:hover { background: #1557b0; }
+</style>
+</head>
+<body>
+
+<!-- ============================================================
+     PRINT BUTTON
+     ============================================================ -->
+<button class="print-btn no-print" onclick="window.print()">
+  🖨️ Save as PDF
+</button>
+
+<!-- ============================================================
+     COVER PAGE
+     ============================================================ -->
+<div class="page">
+  <div class="cover">
+    <div class="cover-logo">🏥</div>
+
+    <div class="cover-uni">Bachelor of Computer Applications (BCA)</div>
+    <div class="cover-dept">Department of Computer Science &amp; Applications</div>
+
+    <div class="cover-line"></div>
+
+    <div class="cover-doc-type">Software Requirements Specification</div>
+    <div class="cover-title">LifeCare Hospital<br>Management System</div>
+    <div class="cover-subtitle">A Web-Based Hospital Management Solution</div>
+
+    <div class="cover-line"></div>
+
+    <table class="cover-info-table">
+      <tr>
+        <td>Project Title</td>
+        <td>LifeCare Hospital Management System (HMS)</td>
+      </tr>
+      <tr>
+        <td>Document Type</td>
+        <td>Software Requirements Specification (SRS)</td>
+      </tr>
+      <tr>
+        <td>Technology Stack</td>
+        <td>PHP, MySQL, HTML5, CSS3, JavaScript</td>
+      </tr>
+      <tr>
+        <td>Project Type</td>
+        <td>BCA Semester-5 Academic Project</td>
+      </tr>
+      <tr>
+        <td>Server Environment</td>
+        <td>XAMPP (Apache + MySQL)</td>
+      </tr>
+      <tr>
+        <td>Version</td>
+        <td>1.0 — August 2026</td>
+      </tr>
+      <tr>
+        <td>GitHub Repository</td>
+        <td>github.com/agathmahesh4-bit/LifeCare-HMS</td>
+      </tr>
+    </table>
+  </div>
+
+  <div class="doc-footer">
+    SRS Document &nbsp;|&nbsp; LifeCare Hospital Management System &nbsp;|&nbsp; BCA Semester-5
+  </div>
+</div>
+
+<!-- ============================================================
+     TABLE OF CONTENTS
+     ============================================================ -->
+<div class="page section-page">
+  <div class="section-header-bar">
+    <h2>📋 Table of Contents</h2>
+  </div>
+
+  <table class="toc-table">
+    <tr><td>1.</td><td>Introduction</td><td>3</td></tr>
+    <tr><td>1.1</td><td>&nbsp;&nbsp;Purpose of the Document</td><td>3</td></tr>
+    <tr><td>1.2</td><td>&nbsp;&nbsp;Project Scope</td><td>3</td></tr>
+    <tr><td>1.3</td><td>&nbsp;&nbsp;Definitions &amp; Abbreviations</td><td>3</td></tr>
+    <tr><td>1.4</td><td>&nbsp;&nbsp;Overview of Document</td><td>3</td></tr>
+    <tr><td>2.</td><td>Overall System Description</td><td>4</td></tr>
+    <tr><td>2.1</td><td>&nbsp;&nbsp;Product Perspective</td><td>4</td></tr>
+    <tr><td>2.2</td><td>&nbsp;&nbsp;Product Features Summary</td><td>4</td></tr>
+    <tr><td>2.3</td><td>&nbsp;&nbsp;User Classes &amp; Characteristics</td><td>4</td></tr>
+    <tr><td>2.4</td><td>&nbsp;&nbsp;Operating Environment</td><td>4</td></tr>
+    <tr><td>2.5</td><td>&nbsp;&nbsp;Design Constraints &amp; Assumptions</td><td>4</td></tr>
+    <tr><td>3.</td><td>Functional Requirements</td><td>5</td></tr>
+    <tr><td>3.1</td><td>&nbsp;&nbsp;Public Website Module</td><td>5</td></tr>
+    <tr><td>3.2</td><td>&nbsp;&nbsp;Admin Authentication Module</td><td>5</td></tr>
+    <tr><td>3.3</td><td>&nbsp;&nbsp;Doctor Management Module</td><td>5</td></tr>
+    <tr><td>3.4</td><td>&nbsp;&nbsp;Patient Management Module</td><td>5</td></tr>
+    <tr><td>3.5</td><td>&nbsp;&nbsp;Appointment Management Module</td><td>5</td></tr>
+    <tr><td>4.</td><td>Non-Functional Requirements</td><td>6</td></tr>
+    <tr><td>5.</td><td>System Architecture &amp; Data Flow</td><td>6</td></tr>
+    <tr><td>6.</td><td>Database Design</td><td>7</td></tr>
+    <tr><td>7.</td><td>Project Folder Structure</td><td>8</td></tr>
+    <tr><td>8.</td><td>Technology Stack</td><td>8</td></tr>
+    <tr><td>9.</td><td>Academic Concepts Demonstrated</td><td>9</td></tr>
+    <tr><td>10.</td><td>Conclusion</td><td>9</td></tr>
+  </table>
+
+  <div class="doc-footer">
+    SRS Document &nbsp;|&nbsp; LifeCare Hospital Management System &nbsp;|&nbsp; BCA Semester-5
+  </div>
+</div>
+
+<!-- ============================================================
+     SECTION 1 — INTRODUCTION
+     ============================================================ -->
+<div class="page section-page">
+  <div class="section-header-bar">
+    <span class="section-num">1</span>
+    <h2>Introduction</h2>
+  </div>
+
+  <h3>1.1 Purpose of the Document</h3>
+  <p>
+    This Software Requirements Specification (SRS) document describes the complete requirements
+    for the <strong>LifeCare Hospital Management System (HMS)</strong> — a web-based application
+    developed as a BCA Semester-5 academic project. The document is intended for faculty members,
+    project evaluators, and developers who wish to understand the system's scope, features,
+    and technical design.
+  </p>
+
+  <h3>1.2 Project Scope</h3>
+  <p>
+    The LifeCare HMS is a complete web application that digitizes the core operations of a
+    hospital. It provides a <strong>public-facing website</strong> for patients to view doctor
+    information and book appointments online, and a <strong>secure admin panel</strong> for
+    hospital staff to manage doctor records, patient records, and appointments through
+    full CRUD (Create, Read, Update, Delete) operations.
+  </p>
+  <p>
+    The system is built entirely using <strong>Core PHP (Procedural)</strong> and
+    <strong>MySQL</strong> — without any external frameworks — making it easy to understand,
+    explain during a viva, and demonstrating fundamental full-stack web development skills.
+  </p>
+
+  <h3>1.3 Definitions &amp; Abbreviations</h3>
+  <table class="data-table">
+    <tr><th>Term</th><th>Meaning</th></tr>
+    <tr><td>HMS</td><td>Hospital Management System</td></tr>
+    <tr><td>SRS</td><td>Software Requirements Specification</td></tr>
+    <tr><td>CRUD</td><td>Create, Read, Update, Delete — database operations</td></tr>
+    <tr><td>PHP</td><td>Hypertext Preprocessor — server-side scripting language</td></tr>
+    <tr><td>MySQL</td><td>Open-source relational database management system</td></tr>
+    <tr><td>XAMPP</td><td>Cross-platform Apache, MySQL, PHP, Perl package</td></tr>
+    <tr><td>SQL</td><td>Structured Query Language</td></tr>
+    <tr><td>UI</td><td>User Interface</td></tr>
+    <tr><td>FK</td><td>Foreign Key — database relational constraint</td></tr>
+    <tr><td>OPD</td><td>Outpatient Department</td></tr>
+    <tr><td>BASE_URL</td><td>Global constant defining the project root URL path</td></tr>
+  </table>
+
+  <h3>1.4 Overview of Document</h3>
+  <p>
+    This SRS is organized into 10 sections. Section 1 provides the introduction and scope.
+    Section 2 gives an overall product description. Sections 3–4 detail functional and
+    non-functional requirements. Sections 5–7 cover system architecture, database design,
+    and folder structure. Sections 8–10 describe the technology stack, academic concepts,
+    and conclusion.
+  </p>
+
+  <div class="doc-footer">
+    SRS Document &nbsp;|&nbsp; LifeCare Hospital Management System &nbsp;|&nbsp; BCA Semester-5
+  </div>
+</div>
+
+<!-- ============================================================
+     SECTION 2 — OVERALL DESCRIPTION
+     ============================================================ -->
+<div class="page section-page">
+  <div class="section-header-bar">
+    <span class="section-num">2</span>
+    <h2>Overall System Description</h2>
+  </div>
+
+  <h3>2.1 Product Perspective</h3>
+  <p>
+    The LifeCare HMS is a standalone web application designed to run on a local
+    server (XAMPP) or any standard PHP-MySQL hosting environment. It replaces manual,
+    paper-based hospital record keeping with a digital system that is faster, more
+    accurate, and easily accessible to authorised users.
+  </p>
+
+  <h3>2.2 Product Features Summary</h3>
+  <table class="data-table">
+    <tr><th>Module</th><th>Key Features</th></tr>
+    <tr><td>🌐 Public Website</td><td>Home, About, Services, Doctor Directory, Photo Gallery, Appointment Booking, Contact</td></tr>
+    <tr><td>🔐 Admin Login</td><td>Session-based secure login, MD5 password hashing, auto-redirect</td></tr>
+    <tr><td>📊 Dashboard</td><td>Live statistics — total doctors, patients, appointments; recent appointments table</td></tr>
+    <tr><td>👨‍⚕️ Doctor Management</td><td>Add, View, Edit, Delete doctors; modal forms; department dropdown</td></tr>
+    <tr><td>🧑‍🤝‍🧑 Patient Management</td><td>Add, View, Edit, Delete patients; gender, age, address fields</td></tr>
+    <tr><td>📅 Appointment Management</td><td>Book, Edit, Cancel appointments; status tracking; duplicate slot prevention</td></tr>
+  </table>
+
+  <h3>2.3 User Classes &amp; Characteristics</h3>
+  <table class="data-table">
+    <tr><th>User Type</th><th>Description</th><th>Access Level</th></tr>
+    <tr><td>👥 Public Visitor</td><td>Any person visiting the hospital website. Can view doctors, services, and book appointments without registration.</td><td>Read-only + Booking</td></tr>
+    <tr><td>🔐 Admin</td><td>Hospital staff / administrator. Manages all records via the secure admin panel.</td><td>Full CRUD</td></tr>
+  </table>
+
+  <h3>2.4 Operating Environment</h3>
+  <table class="data-table">
+    <tr><th>Component</th><th>Requirement</th></tr>
+    <tr><td>Web Server</td><td>Apache (via XAMPP) or any PHP-compatible server</td></tr>
+    <tr><td>Server Language</td><td>PHP 7.4 or above (tested on PHP 8.x)</td></tr>
+    <tr><td>Database</td><td>MySQL 5.7 or above (tested on MySQL 8.x)</td></tr>
+    <tr><td>Browser</td><td>Google Chrome, Mozilla Firefox, Microsoft Edge (modern versions)</td></tr>
+    <tr><td>Operating System</td><td>Windows 10/11 (development); any OS for hosting</td></tr>
+    <tr><td>Internet</td><td>Required only for Google Fonts; all core features work offline</td></tr>
+  </table>
+
+  <h3>2.5 Design Constraints &amp; Assumptions</h3>
+  <ul>
+    <li>The system uses <strong>Procedural PHP</strong> — no frameworks (Laravel, CodeIgniter, etc.)</li>
+    <li>No external CSS frameworks — all styling is custom CSS</li>
+    <li>Passwords are stored as <strong>MD5 hash</strong> in the database</li>
+    <li>The project folder must be placed in XAMPP's <code>htdocs/HMS/</code> directory</li>
+    <li>The database must be named <strong>hospital_db</strong></li>
+    <li>It is assumed that only one admin account is used</li>
+  </ul>
+
+  <div class="doc-footer">
+    SRS Document &nbsp;|&nbsp; LifeCare Hospital Management System &nbsp;|&nbsp; BCA Semester-5
+  </div>
+</div>
+
+<!-- ============================================================
+     SECTION 3 — FUNCTIONAL REQUIREMENTS
+     ============================================================ -->
+<div class="page section-page">
+  <div class="section-header-bar">
+    <span class="section-num">3</span>
+    <h2>Functional Requirements</h2>
+  </div>
+
+  <h3>3.1 Public Website Module</h3>
+  <table class="data-table">
+    <tr><th>Req. ID</th><th>Requirement</th></tr>
+    <tr><td>FR-01</td><td>The system shall display a home page with a hero section, live hospital stats, about section, photo gallery, doctor listing, services, and contact information.</td></tr>
+    <tr><td>FR-02</td><td>The system shall display all doctors from the database with their name, department, phone, and email in a card layout.</td></tr>
+    <tr><td>FR-03</td><td>The system shall provide a public appointment booking form accessible without any login.</td></tr>
+    <tr><td>FR-04</td><td>The system shall display a photo gallery of hospital facilities using real hospital photos.</td></tr>
+    <tr><td>FR-05</td><td>The system shall show OPD timings, tips, and emergency contact on the booking page sidebar.</td></tr>
+  </table>
+
+  <h3>3.2 Admin Authentication Module</h3>
+  <table class="data-table">
+    <tr><th>Req. ID</th><th>Requirement</th></tr>
+    <tr><td>FR-06</td><td>The system shall provide a login page with username and password fields.</td></tr>
+    <tr><td>FR-07</td><td>The system shall validate credentials against the admin table using MD5-hashed passwords.</td></tr>
+    <tr><td>FR-08</td><td>The system shall create a PHP session upon successful login and redirect to the dashboard.</td></tr>
+    <tr><td>FR-09</td><td>All admin pages shall check session validity and redirect unauthenticated users to the login page.</td></tr>
+    <tr><td>FR-10</td><td>The system shall destroy the session and redirect to the login page on logout.</td></tr>
+  </table>
+
+  <h3>3.3 Doctor Management Module</h3>
+  <table class="data-table">
+    <tr><th>Req. ID</th><th>Requirement</th></tr>
+    <tr><td>FR-11</td><td>Admin shall be able to add a new doctor with Name, Department, Phone, and Email.</td></tr>
+    <tr><td>FR-12</td><td>Admin shall be able to view all doctors in a sortable table.</td></tr>
+    <tr><td>FR-13</td><td>Admin shall be able to edit any doctor's details via a modal form.</td></tr>
+    <tr><td>FR-14</td><td>Admin shall be able to delete a doctor, provided they have no linked appointments.</td></tr>
+    <tr><td>FR-15</td><td>The system shall prevent deletion of a doctor who has existing appointments and display an appropriate warning.</td></tr>
+  </table>
+
+  <h3>3.4 Patient Management Module</h3>
+  <table class="data-table">
+    <tr><th>Req. ID</th><th>Requirement</th></tr>
+    <tr><td>FR-16</td><td>Admin shall be able to add a patient with Name, Age, Gender, Phone, and Address.</td></tr>
+    <tr><td>FR-17</td><td>Admin shall be able to view all registered patients.</td></tr>
+    <tr><td>FR-18</td><td>Admin shall be able to edit any patient's details.</td></tr>
+    <tr><td>FR-19</td><td>Admin shall be able to delete a patient only if they have no linked appointments.</td></tr>
+    <tr><td>FR-20</td><td>The public booking form shall auto-register new patients and recognise returning patients by phone number.</td></tr>
+  </table>
+
+  <h3>3.5 Appointment Management Module</h3>
+  <table class="data-table">
+    <tr><th>Req. ID</th><th>Requirement</th></tr>
+    <tr><td>FR-21</td><td>Admin shall be able to book an appointment by selecting a patient, doctor, date, time, and status.</td></tr>
+    <tr><td>FR-22</td><td>The system shall prevent booking two appointments with the same doctor at the same date and time.</td></tr>
+    <tr><td>FR-23</td><td>Appointment status shall be: Pending, Confirmed, or Cancelled.</td></tr>
+    <tr><td>FR-24</td><td>Admin shall be able to edit or delete any appointment.</td></tr>
+    <tr><td>FR-25</td><td>The dashboard shall display the 5 most recent appointments.</td></tr>
+  </table>
+
+  <div class="doc-footer">
+    SRS Document &nbsp;|&nbsp; LifeCare Hospital Management System &nbsp;|&nbsp; BCA Semester-5
+  </div>
+</div>
+
+<!-- ============================================================
+     SECTION 4 — NON-FUNCTIONAL REQUIREMENTS
+     ============================================================ -->
+<div class="page section-page">
+  <div class="section-header-bar">
+    <span class="section-num">4</span>
+    <h2>Non-Functional Requirements</h2>
+  </div>
+
+  <table class="data-table">
+    <tr><th>Category</th><th>Req. ID</th><th>Requirement</th></tr>
+    <tr>
+      <td>🔒 Security</td>
+      <td>NFR-01</td>
+      <td>Admin pages must be protected by session-based authentication. Unauthenticated access must redirect to login.</td>
+    </tr>
+    <tr>
+      <td>🔒 Security</td>
+      <td>NFR-02</td>
+      <td>All user inputs must be sanitised using <code>mysqli_real_escape_string()</code> to prevent SQL injection attacks.</td>
+    </tr>
+    <tr>
+      <td>🔒 Security</td>
+      <td>NFR-03</td>
+      <td>Passwords must be stored as MD5 hashes — never in plain text.</td>
+    </tr>
+    <tr>
+      <td>⚡ Performance</td>
+      <td>NFR-04</td>
+      <td>Pages must load within 2 seconds on a local XAMPP environment.</td>
+    </tr>
+    <tr>
+      <td>📱 Usability</td>
+      <td>NFR-05</td>
+      <td>The UI must be responsive and work correctly on desktop, tablet, and mobile screen sizes.</td>
+    </tr>
+    <tr>
+      <td>📱 Usability</td>
+      <td>NFR-06</td>
+      <td>The system must display clear success and error messages for every user action.</td>
+    </tr>
+    <tr>
+      <td>🧩 Maintainability</td>
+      <td>NFR-07</td>
+      <td>Code must be well-commented and organised into a clear frontend/backend/database folder structure.</td>
+    </tr>
+    <tr>
+      <td>🧩 Maintainability</td>
+      <td>NFR-08</td>
+      <td>Common UI components (header, footer) must be reusable includes. CSS and JS must be in separate files.</td>
+    </tr>
+    <tr>
+      <td>🗄️ Data Integrity</td>
+      <td>NFR-09</td>
+      <td>Foreign key constraints must maintain referential integrity between the appointments, patients, and doctors tables.</td>
+    </tr>
+    <tr>
+      <td>🌐 Compatibility</td>
+      <td>NFR-10</td>
+      <td>The system must function correctly on Google Chrome, Mozilla Firefox, and Microsoft Edge.</td>
+    </tr>
+  </table>
+
+  <div class="doc-footer">
+    SRS Document &nbsp;|&nbsp; LifeCare Hospital Management System &nbsp;|&nbsp; BCA Semester-5
+  </div>
+</div>
+
+<!-- ============================================================
+     SECTION 5 — SYSTEM ARCHITECTURE
+     ============================================================ -->
+<div class="page section-page">
+  <div class="section-header-bar">
+    <span class="section-num">5</span>
+    <h2>System Architecture &amp; Data Flow</h2>
+  </div>
+
+  <h3>5.1 Architecture Type</h3>
+  <p>
+    The system follows a <strong>3-Tier Architecture</strong>:
+  </p>
+
+  <div class="diagram-box">
+    <strong style="font-size:11pt;">3-Tier Architecture</strong>
+    <div class="flow-row" style="margin-top:16px;">
+      <div>
+        <div class="flow-box" style="margin-bottom:6px;">🌐 Presentation Tier</div>
+        <div style="font-size:9pt;color:#555;">HTML5, CSS3, JavaScript<br>(frontend/ folder)</div>
+      </div>
+      <div class="flow-arrow">⟺</div>
+      <div>
+        <div class="flow-box teal" style="margin-bottom:6px;">⚙️ Logic Tier</div>
+        <div style="font-size:9pt;color:#555;">PHP (Procedural)<br>(backend/ folder)</div>
+      </div>
+      <div class="flow-arrow">⟺</div>
+      <div>
+        <div class="flow-box green" style="margin-bottom:6px;">🗄️ Data Tier</div>
+        <div style="font-size:9pt;color:#555;">MySQL Database<br>(database/ folder)</div>
+      </div>
+    </div>
+  </div>
+
+  <h3>5.2 Public User Data Flow</h3>
+  <div class="diagram-box">
+    <div class="flow-row">
+      <div class="flow-box">Visitor Opens Website</div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-box teal">index.php Loads</div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-box green">MySQL Query</div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-box orange">HTML Rendered</div>
+    </div>
+    <div class="flow-row" style="margin-top:12px;">
+      <div class="flow-box">Fills Booking Form</div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-box teal">book_appointment.php</div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-box green">INSERT to DB</div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-box orange">Success Message</div>
+    </div>
+  </div>
+
+  <h3>5.3 Admin Data Flow</h3>
+  <div class="diagram-box">
+    <div class="flow-row">
+      <div class="flow-box">Admin Opens login.php</div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-box teal">PHP Validates</div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-box green">Session Created</div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-box orange">Dashboard</div>
+    </div>
+    <div class="flow-row" style="margin-top:12px;">
+      <div class="flow-box">Admin CRUD Action</div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-box teal">Auth Check</div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-box green">SQL Query</div>
+      <div class="flow-arrow">→</div>
+      <div class="flow-box orange">Alert &amp; Refresh</div>
+    </div>
+  </div>
+
+  <div class="doc-footer">
+    SRS Document &nbsp;|&nbsp; LifeCare Hospital Management System &nbsp;|&nbsp; BCA Semester-5
+  </div>
+</div>
+
+<!-- ============================================================
+     SECTION 6 — DATABASE DESIGN
+     ============================================================ -->
+<div class="page section-page">
+  <div class="section-header-bar">
+    <span class="section-num">6</span>
+    <h2>Database Design</h2>
+  </div>
+
+  <div class="info-box">
+    <strong>Database Name:</strong> hospital_db &nbsp;|&nbsp;
+    <strong>Total Tables:</strong> 4 &nbsp;|&nbsp;
+    <strong>Character Set:</strong> utf8
+  </div>
+
+  <h3>Table 1 — admin</h3>
+  <table class="data-table">
+    <tr><th>Column</th><th>Data Type</th><th>Constraints</th><th>Description</th></tr>
+    <tr><td>id</td><td>INT(11)</td><td>PRIMARY KEY, AUTO_INCREMENT</td><td>Unique admin ID</td></tr>
+    <tr><td>username</td><td>VARCHAR(50)</td><td>NOT NULL, UNIQUE</td><td>Admin login username</td></tr>
+    <tr><td>password</td><td>VARCHAR(255)</td><td>NOT NULL</td><td>MD5-hashed password</td></tr>
+    <tr><td>created_at</td><td>TIMESTAMP</td><td>DEFAULT CURRENT_TIMESTAMP</td><td>Account creation time</td></tr>
+  </table>
+
+  <h3>Table 2 — doctors</h3>
+  <table class="data-table">
+    <tr><th>Column</th><th>Data Type</th><th>Constraints</th><th>Description</th></tr>
+    <tr><td>doctor_id</td><td>INT(11)</td><td>PRIMARY KEY, AUTO_INCREMENT</td><td>Unique doctor ID</td></tr>
+    <tr><td>name</td><td>VARCHAR(100)</td><td>NOT NULL</td><td>Doctor's full name</td></tr>
+    <tr><td>department</td><td>VARCHAR(100)</td><td>NOT NULL</td><td>Medical specialty (e.g., Cardiology)</td></tr>
+    <tr><td>phone</td><td>VARCHAR(15)</td><td>NOT NULL</td><td>Contact phone number</td></tr>
+    <tr><td>email</td><td>VARCHAR(100)</td><td>NOT NULL</td><td>Email address</td></tr>
+    <tr><td>created_at</td><td>TIMESTAMP</td><td>DEFAULT CURRENT_TIMESTAMP</td><td>Record creation time</td></tr>
+  </table>
+
+  <h3>Table 3 — patients</h3>
+  <table class="data-table">
+    <tr><th>Column</th><th>Data Type</th><th>Constraints</th><th>Description</th></tr>
+    <tr><td>patient_id</td><td>INT(11)</td><td>PRIMARY KEY, AUTO_INCREMENT</td><td>Unique patient ID</td></tr>
+    <tr><td>name</td><td>VARCHAR(100)</td><td>NOT NULL</td><td>Patient's full name</td></tr>
+    <tr><td>age</td><td>INT(3)</td><td>NOT NULL</td><td>Patient age (1–150)</td></tr>
+    <tr><td>gender</td><td>ENUM</td><td>NOT NULL</td><td>Male / Female / Other</td></tr>
+    <tr><td>phone</td><td>VARCHAR(15)</td><td>NOT NULL</td><td>Mobile number (used as unique ID)</td></tr>
+    <tr><td>address</td><td>TEXT</td><td>NOT NULL</td><td>Home address</td></tr>
+    <tr><td>created_at</td><td>TIMESTAMP</td><td>DEFAULT CURRENT_TIMESTAMP</td><td>Record creation time</td></tr>
+  </table>
+
+  <h3>Table 4 — appointments</h3>
+  <table class="data-table">
+    <tr><th>Column</th><th>Data Type</th><th>Constraints</th><th>Description</th></tr>
+    <tr><td>appointment_id</td><td>INT(11)</td><td>PRIMARY KEY, AUTO_INCREMENT</td><td>Unique appointment ID</td></tr>
+    <tr><td>patient_id</td><td>INT(11)</td><td>NOT NULL, FOREIGN KEY → patients</td><td>Linked patient</td></tr>
+    <tr><td>doctor_id</td><td>INT(11)</td><td>NOT NULL, FOREIGN KEY → doctors</td><td>Linked doctor</td></tr>
+    <tr><td>appointment_date</td><td>DATE</td><td>NOT NULL</td><td>Scheduled date</td></tr>
+    <tr><td>appointment_time</td><td>TIME</td><td>NOT NULL</td><td>Scheduled time</td></tr>
+    <tr><td>status</td><td>ENUM</td><td>DEFAULT 'Pending'</td><td>Pending / Confirmed / Cancelled</td></tr>
+    <tr><td>created_at</td><td>TIMESTAMP</td><td>DEFAULT CURRENT_TIMESTAMP</td><td>Booking time</td></tr>
+  </table>
+
+  <div class="info-box green">
+    <strong>Entity Relationships:</strong><br>
+    • appointments.patient_id → patients.patient_id (FOREIGN KEY)<br>
+    • appointments.doctor_id → doctors.doctor_id (FOREIGN KEY)<br>
+    • One patient can have many appointments (1:N)<br>
+    • One doctor can have many appointments (1:N)
+  </div>
+
+  <div class="doc-footer">
+    SRS Document &nbsp;|&nbsp; LifeCare Hospital Management System &nbsp;|&nbsp; BCA Semester-5
+  </div>
+</div>
+
+<!-- ============================================================
+     SECTION 7 — FOLDER STRUCTURE
+     ============================================================ -->
+<div class="page section-page">
+  <div class="section-header-bar">
+    <span class="section-num">7</span>
+    <h2>Project Folder Structure</h2>
+  </div>
+
+  <p>The project follows a clean separation of concerns with three main directories:</p>
+
+  <table class="data-table">
+    <tr><th>Folder / File</th><th>Purpose</th></tr>
+    <tr><td><strong>frontend/css/style.css</strong></td><td>All CSS styles — custom blue/white theme, responsive layout (no Bootstrap)</td></tr>
+    <tr><td><strong>frontend/js/main.js</strong></td><td>Common JavaScript — modal open/close, auto-hide alerts</td></tr>
+    <tr><td><strong>frontend/images/</strong></td><td>5 hospital facility photos used in the gallery</td></tr>
+    <tr><td><strong>backend/config/db.php</strong></td><td>MySQL database connection + BASE_URL global constant</td></tr>
+    <tr><td><strong>backend/includes/header.php</strong></td><td>Common navigation bar (reused on all pages)</td></tr>
+    <tr><td><strong>backend/includes/footer.php</strong></td><td>Common footer (reused on all pages)</td></tr>
+    <tr><td><strong>backend/admin/dashboard.php</strong></td><td>Admin dashboard — live statistics and recent appointments</td></tr>
+    <tr><td><strong>backend/admin/doctors.php</strong></td><td>Doctor CRUD management with modal forms</td></tr>
+    <tr><td><strong>backend/admin/patients.php</strong></td><td>Patient CRUD management with modal forms</td></tr>
+    <tr><td><strong>backend/admin/appointments.php</strong></td><td>Appointment CRUD with JOIN queries and status management</td></tr>
+    <tr><td><strong>database/hospital.sql</strong></td><td>Complete SQL file — creates tables and inserts default admin</td></tr>
+    <tr><td><strong>index.php</strong></td><td>Public home page — hero, gallery, doctor listing, services</td></tr>
+    <tr><td><strong>login.php</strong></td><td>Admin login page with session creation</td></tr>
+    <tr><td><strong>logout.php</strong></td><td>Destroys session and redirects to login</td></tr>
+    <tr><td><strong>book_appointment.php</strong></td><td>Public appointment booking — no login required</td></tr>
+    <tr><td><strong>README.md</strong></td><td>GitHub project documentation</td></tr>
+    <tr><td><strong>.gitignore</strong></td><td>Git version control ignore rules</td></tr>
+  </table>
+
+  <div class="doc-footer">
+    SRS Document &nbsp;|&nbsp; LifeCare Hospital Management System &nbsp;|&nbsp; BCA Semester-5
+  </div>
+</div>
+
+<!-- ============================================================
+     SECTION 8 — TECHNOLOGY STACK
+     ============================================================ -->
+<div class="page section-page">
+  <div class="section-header-bar">
+    <span class="section-num">8</span>
+    <h2>Technology Stack</h2>
+  </div>
+
+  <table class="data-table">
+    <tr><th>Layer</th><th>Technology</th><th>Version</th><th>Purpose</th></tr>
+    <tr><td>Frontend</td><td>HTML5</td><td>5</td><td>Page structure and semantic markup</td></tr>
+    <tr><td>Frontend</td><td>CSS3</td><td>3</td><td>Custom styling, responsive layout, animations</td></tr>
+    <tr><td>Frontend</td><td>JavaScript (Vanilla)</td><td>ES6+</td><td>Modal dialogs, auto-hide alerts, form interaction</td></tr>
+    <tr><td>Backend</td><td>PHP (Procedural)</td><td>8.x</td><td>Server-side logic, form handling, session management</td></tr>
+    <tr><td>Database</td><td>MySQL</td><td>8.x</td><td>Data storage, CRUD operations, relational integrity</td></tr>
+    <tr><td>Server</td><td>Apache (XAMPP)</td><td>2.4+</td><td>Local development web server</td></tr>
+    <tr><td>Version Control</td><td>Git + GitHub</td><td>2.55</td><td>Source code management and hosting</td></tr>
+    <tr><td>Dev Tool</td><td>phpMyAdmin</td><td>Latest</td><td>Database GUI management</td></tr>
+  </table>
+
+  <div class="info-box orange">
+    <strong>⚠️ Framework Policy:</strong> This project deliberately uses NO PHP frameworks
+    (Laravel, CodeIgniter, etc.) and NO CSS frameworks (Bootstrap, Tailwind, etc.).
+    All code is written from scratch to demonstrate core programming understanding.
+  </div>
+
+  <!-- ============================================================
+       SECTION 9 — ACADEMIC CONCEPTS
+       ============================================================ -->
+  <div class="section-header-bar" style="margin-top:24px;">
+    <span class="section-num">9</span>
+    <h2>Academic Concepts Demonstrated</h2>
+  </div>
+
+  <table class="data-table">
+    <tr><th>Concept</th><th>Where Demonstrated</th></tr>
+    <tr><td>✅ CRUD Operations</td><td>Doctors, Patients, Appointments — full Create, Read, Update, Delete</td></tr>
+    <tr><td>✅ SQL JOIN Queries</td><td>Appointments page — 3-table JOIN (appointments + patients + doctors)</td></tr>
+    <tr><td>✅ Foreign Keys</td><td>appointments → patients and appointments → doctors</td></tr>
+    <tr><td>✅ PHP Sessions</td><td>Admin login/logout — <code>$_SESSION</code> for authentication</td></tr>
+    <tr><td>✅ SQL Injection Prevention</td><td><code>mysqli_real_escape_string()</code> on all form inputs</td></tr>
+    <tr><td>✅ MD5 Hashing</td><td>Admin password stored and verified as MD5 hash</td></tr>
+    <tr><td>✅ Responsive Web Design</td><td>CSS Grid + Flexbox + media queries across all pages</td></tr>
+    <tr><td>✅ Modular Programming</td><td>Reusable includes — header.php, footer.php, db.php</td></tr>
+    <tr><td>✅ Client-side Validation</td><td>HTML5 required, min, max, type attributes on all forms</td></tr>
+    <tr><td>✅ Server-side Validation</td><td>PHP validation on all POST submissions with error messages</td></tr>
+    <tr><td>✅ Global Constants</td><td>BASE_URL defined in db.php — used throughout all files</td></tr>
+    <tr><td>✅ Separation of Concerns</td><td>frontend/ (UI) vs backend/ (logic) vs database/ (SQL)</td></tr>
+  </table>
+
+  <div class="doc-footer">
+    SRS Document &nbsp;|&nbsp; LifeCare Hospital Management System &nbsp;|&nbsp; BCA Semester-5
+  </div>
+</div>
+
+<!-- ============================================================
+     SECTION 10 — CONCLUSION
+     ============================================================ -->
+<div class="page section-page">
+  <div class="section-header-bar">
+    <span class="section-num">10</span>
+    <h2>Conclusion</h2>
+  </div>
+
+  <p>
+    The <strong>LifeCare Hospital Management System</strong> is a comprehensive, well-structured,
+    and fully functional web application that demonstrates core full-stack web development skills
+    using PHP and MySQL. The project successfully meets all the requirements of a BCA Semester-5
+    academic project while also being structured in a professional manner suitable for
+    real-world deployment.
+  </p>
+
+  <p>
+    The system provides a complete solution for hospital digitization — from a patient-friendly
+    public website with online appointment booking to a secure admin panel with full CRUD
+    management of doctors, patients, and appointments.
+  </p>
+
+  <div class="info-box green" style="margin:20px 0;">
+    <strong>🏆 Project Highlights:</strong>
+    <ul style="margin-top:8px;">
+      <li>17 PHP files across a clean frontend/backend/database structure</li>
+      <li>4 MySQL tables with proper foreign key relationships</li>
+      <li>5 real hospital facility photos in a responsive gallery</li>
+      <li>Public booking system that requires no registration</li>
+      <li>100% custom CSS — no Bootstrap or Tailwind used</li>
+      <li>Hosted on GitHub: <strong>github.com/agathmahesh4-bit/LifeCare-HMS</strong></li>
+    </ul>
+  </div>
+
+  <p>
+    This project demonstrates the student's ability to design, develop, and deploy a complete
+    web-based management system using fundamental technologies — skills that are directly
+    applicable in the industry.
+  </p>
+
+  <div style="margin-top:40px; text-align:center; padding:20px;
+              border: 2px solid #1a73e8; border-radius:10px; background:#f0f4ff;">
+    <p style="font-size:13pt; font-weight:bold; color:#1a73e8;">
+      🏥 LifeCare Hospital Management System
+    </p>
+    <p style="color:#555; margin-top:6px;">BCA Semester-5 Project &nbsp;|&nbsp; August 2026</p>
+    <p style="color:#888; font-size:10pt; margin-top:8px;">
+      github.com/agathmahesh4-bit/LifeCare-HMS
+    </p>
+  </div>
+
+  <div class="doc-footer" style="margin-top:40px;">
+    <p>End of Software Requirements Specification Document</p>
+    <p style="margin-top:4px;">LifeCare Hospital Management System &nbsp;|&nbsp; BCA Semester-5 &nbsp;|&nbsp; August 2026</p>
+  </div>
+</div>
+
+</body>
+</html>
