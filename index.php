@@ -25,35 +25,103 @@ $doctors_result = mysqli_query($conn,
 ?>
 
 <!-- ============================================================
-     HERO
+     HERO  (with background image)
      ============================================================ -->
-<section class="hero">
-    <div class="container">
-        <div class="hero-content">
-            <div class="hero-badge">🏥 LifeCare Hospital Management System</div>
-            <h1>Quality Healthcare<br>at Your Fingertips</h1>
-            <p>
-                A modern Hospital Management System designed to streamline patient care,
-                doctor management, and appointment scheduling with ease.
-            </p>
-            <div class="hero-actions">
-                <a href="<?= BASE_URL ?>/book_appointment.php" class="btn btn-white btn-lg">
-                    📅 Book Appointment
-                </a>
-                <a href="#doctors"
-                   class="btn btn-lg"
-                   style="background:rgba(255,255,255,0.15);color:white;border-color:rgba(255,255,255,0.4);">
-                    👨‍⚕️ Our Doctors
-                </a>
-                <a href="<?= BASE_URL ?>/login.php"
-                   class="btn btn-lg"
-                   style="background:rgba(255,255,255,0.08);color:rgba(255,255,255,0.75);
-                          border-color:rgba(255,255,255,0.25);font-size:.85rem;">
-                    🔐 Admin
-                </a>
+<section class="hero hero-bg">
+    <!-- Background image layer -->
+    <div class="hero-img-bg"
+         style="background-image: url('<?= BASE_URL ?>/frontend/images/hero_bg.jpg');"></div>
+    <!-- Dark gradient overlay so text stays readable -->
+    <div class="hero-overlay"></div>
+
+    <div class="container" style="position:relative; z-index:2;">
+        <div style="display:grid; grid-template-columns:1fr 1fr; gap:48px;
+                    align-items:center; min-height:520px;">
+
+            <!-- Left: Text Content -->
+            <div class="hero-content" style="text-align:left; padding:0;">
+                <div class="hero-badge"
+                     style="background:rgba(255,255,255,0.18);
+                            border:1px solid rgba(255,255,255,0.35);
+                            display:inline-flex; margin-bottom:20px;">
+                    🏥 LifeCare Hospital Management System
+                </div>
+                <h1 style="font-size:3rem; line-height:1.2; margin-bottom:18px;
+                            text-shadow: 0 2px 12px rgba(0,0,0,0.4);">
+                    Quality Healthcare<br>
+                    <span style="color:#7ecfff;">at Your Fingertips</span>
+                </h1>
+                <p style="font-size:1.05rem; opacity:.92; max-width:460px;
+                           line-height:1.7; margin-bottom:32px;
+                           text-shadow:0 1px 6px rgba(0,0,0,0.35);">
+                    A modern Hospital Management System designed to streamline
+                    patient care, doctor management, and appointment scheduling
+                    with ease and efficiency.
+                </p>
+                <div class="hero-actions" style="justify-content:flex-start; flex-wrap:wrap; gap:14px;">
+                    <a href="<?= BASE_URL ?>/book_appointment.php"
+                       class="btn btn-white btn-lg"
+                       style="font-size:1rem; padding:14px 28px;
+                              box-shadow:0 4px 20px rgba(0,0,0,0.25);">
+                        📅 Book Appointment
+                    </a>
+                    <a href="#doctors"
+                       class="btn btn-lg"
+                       style="background:rgba(255,255,255,0.18); color:white;
+                              border-color:rgba(255,255,255,0.5); font-size:1rem;
+                              padding:14px 28px; backdrop-filter:blur(4px);">
+                        👨‍⚕️ Our Doctors
+                    </a>
+                </div>
+                <div style="margin-top:36px; opacity:.6; font-size:.82rem;
+                            letter-spacing:1px; color:white;">
+                    ↓ &nbsp; SCROLL TO EXPLORE
+                </div>
             </div>
+
+            <!-- Right: Floating Stats Cards -->
+            <div style="display:flex; flex-direction:column; gap:16px; align-items:flex-end;">
+                <div style="background:rgba(255,255,255,0.13); backdrop-filter:blur(12px);
+                            border:1px solid rgba(255,255,255,0.25); border-radius:16px;
+                            padding:22px 28px; color:white; width:260px;
+                            box-shadow:0 8px 32px rgba(0,0,0,0.2);">
+                    <div style="font-size:2rem; margin-bottom:4px;">🏆</div>
+                    <div style="font-size:1.6rem; font-weight:800;"><?= $total_doctors ?>+</div>
+                    <div style="opacity:.8; font-size:.9rem; margin-top:2px;">Expert Doctors</div>
+                    <div style="font-size:.75rem; opacity:.6; margin-top:6px;">Across multiple departments</div>
+                </div>
+                <div style="background:rgba(26,115,232,0.75); backdrop-filter:blur(12px);
+                            border:1px solid rgba(255,255,255,0.2); border-radius:16px;
+                            padding:22px 28px; color:white; width:280px;
+                            box-shadow:0 8px 32px rgba(0,0,0,0.25);">
+                    <div style="font-size:2rem; margin-bottom:4px;">🧑‍🤝‍🧑</div>
+                    <div style="font-size:1.6rem; font-weight:800;"><?= $total_patients ?>+</div>
+                    <div style="opacity:.85; font-size:.9rem; margin-top:2px;">Happy Patients</div>
+                    <div style="font-size:.75rem; opacity:.65; margin-top:6px;">Trusted by families since 2000</div>
+                </div>
+                <div style="background:rgba(0,151,167,0.75); backdrop-filter:blur(12px);
+                            border:1px solid rgba(255,255,255,0.2); border-radius:16px;
+                            padding:22px 28px; color:white; width:240px;
+                            box-shadow:0 8px 32px rgba(0,0,0,0.2);">
+                    <div style="font-size:2rem; margin-bottom:4px;">🚑</div>
+                    <div style="font-size:1.6rem; font-weight:800;">24 / 7</div>
+                    <div style="opacity:.85; font-size:.9rem; margin-top:2px;">Emergency Care</div>
+                    <div style="font-size:.75rem; opacity:.65; margin-top:6px;">Always here when you need us</div>
+                </div>
+            </div>
+
         </div>
     </div>
+
+    <style>
+    @media (max-width: 800px) {
+        .hero-bg .container > div[style*="grid-template-columns"] {
+            grid-template-columns: 1fr !important;
+        }
+        .hero-bg .container > div > div:last-child { display:none !important; }
+        .hero-bg h1 { font-size:2rem !important; }
+    }
+    </style>
 </section>
 
 <!-- ============================================================

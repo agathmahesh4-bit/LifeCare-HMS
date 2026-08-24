@@ -143,6 +143,47 @@ img { max-width: 100%; display: block; }
     border-radius: 50%;
 }
 
+/* ── Hero with real background image ── */
+.hero.hero-bg {
+    background: transparent;       /* image replaces the gradient */
+    padding: 0;                     /* controlled by inner grid min-height */
+}
+
+/* The actual background image layer */
+.hero-img-bg {
+    position: absolute;
+    inset: 0;                       /* top/right/bottom/left = 0 */
+    background-size: cover;
+    background-position: center center;
+    background-repeat: no-repeat;
+    z-index: 0;
+    /* Subtle Ken Burns zoom animation */
+    animation: heroZoom 18s ease-in-out infinite alternate;
+}
+
+@keyframes heroZoom {
+    from { transform: scale(1);    }
+    to   { transform: scale(1.06); }
+}
+
+/* Dark gradient overlay — makes text readable over the photo */
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+    /* Left side darker (where text sits), right side slightly lighter */
+    background: linear-gradient(
+        105deg,
+        rgba(10, 25, 60, 0.80) 0%,
+        rgba(10, 30, 70, 0.68) 45%,
+        rgba(10, 30, 70, 0.45) 100%
+    );
+    z-index: 1;
+}
+
+/* Ensure ::before / ::after decorative circles don't show over image */
+.hero.hero-bg::before,
+.hero.hero-bg::after { display: none; }
+
 .hero-content { position: relative; z-index: 2; }
 
 .hero-badge {
