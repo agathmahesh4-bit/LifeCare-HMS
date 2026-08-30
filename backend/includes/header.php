@@ -47,12 +47,12 @@
         <a href="<?= BASE_URL ?>/" class="navbar-brand">
             <div class="logo-icon">🏥</div>
             <div>
-                <div>LifeCare Hospital</div>
-                <div style="font-size:.7rem; opacity:.75; font-weight:400;">Management System</div>
+                <div class="brand-name">LifeCare Hospital</div>
+                <div class="brand-sub">Management System</div>
             </div>
         </a>
 
-        <!-- ☰ Hamburger button (visible only on mobile via CSS) -->
+        <!-- ☰ Hamburger (mobile only) -->
         <button class="nav-hamburger" id="navHamburger"
                 aria-label="Toggle Navigation" aria-expanded="false">
             <span></span>
@@ -65,47 +65,45 @@
             <li>
                 <a href="<?= BASE_URL ?>/"
                    class="<?= ($activePage ?? '') === 'home' ? 'active' : '' ?>">
-                    🏠 Home
+                    Home
                 </a>
             </li>
-            <li><a href="<?= BASE_URL ?>/#about">ℹ️ About</a></li>
-            <li><a href="<?= BASE_URL ?>/#services">🩺 Services</a></li>
+            <li><a href="<?= BASE_URL ?>/#about">About</a></li>
+            <li><a href="<?= BASE_URL ?>/#services">Services</a></li>
             <li>
                 <a href="<?= BASE_URL ?>/#doctors"
                    class="<?= ($activePage ?? '') === 'doctors_pub' ? 'active' : '' ?>">
-                    👨‍⚕️ Our Doctors
+                    Our Doctors
                 </a>
             </li>
             <li>
                 <a href="<?= BASE_URL ?>/book_appointment.php"
                    class="<?= ($activePage ?? '') === 'book' ? 'active' : '' ?>"
-                   style="background:rgba(255,255,255,0.15);">
-                    📅 Book Appointment
+                   style="background:rgba(255,255,255,0.18);">
+                    📅 Book Now
                 </a>
             </li>
-            <li><a href="<?= BASE_URL ?>/#contact">📞 Contact</a></li>
+            <li><a href="<?= BASE_URL ?>/#contact">Contact</a></li>
 
             <?php if (isset($_SESSION['admin_logged_in']) && $_SESSION['admin_logged_in'] === true): ?>
-                <!-- Admin is logged in -->
                 <li>
                     <a href="<?= BASE_URL ?>/backend/admin/dashboard.php"
                        class="<?= ($activePage ?? '') === 'dashboard' ? 'active' : '' ?>">
-                        📊 Dashboard
+                        Dashboard
                     </a>
                 </li>
                 <li>
                     <a href="<?= BASE_URL ?>/logout.php"
-                       style="background:rgba(255,100,100,0.15); color:rgba(255,200,200,0.9);">
-                        🚪 Logout
+                       style="background:rgba(255,80,80,0.2); color:rgba(255,200,200,0.95);">
+                        Logout
                     </a>
                 </li>
             <?php else: ?>
-                <!-- Not logged in -->
                 <li>
                     <a href="<?= BASE_URL ?>/login.php"
                        class="<?= ($activePage ?? '') === 'login' ? 'active' : '' ?>"
-                       style="background:rgba(255,255,255,0.15);">
-                        🔐 Admin Login
+                       style="background:rgba(255,255,255,0.18);">
+                        🔐 Admin
                     </a>
                 </li>
             <?php endif; ?>
