@@ -52,8 +52,16 @@
             </div>
         </a>
 
+        <!-- ☰ Hamburger button (visible only on mobile via CSS) -->
+        <button class="nav-hamburger" id="navHamburger"
+                aria-label="Toggle Navigation" aria-expanded="false">
+            <span></span>
+            <span></span>
+            <span></span>
+        </button>
+
         <!-- Nav Links -->
-        <ul class="nav-links">
+        <ul class="nav-links" id="navLinks">
             <li>
                 <a href="<?= BASE_URL ?>/"
                    class="<?= ($activePage ?? '') === 'home' ? 'active' : '' ?>">
@@ -106,3 +114,36 @@
     </div>
 </nav>
 <!-- ====== END NAVBAR ====== -->
+
+<script>
+// ── Hamburger menu toggle ──────────────────────────────────
+(function () {
+    var btn   = document.getElementById('navHamburger');
+    var links = document.getElementById('navLinks');
+    if (!btn || !links) return;
+
+    btn.addEventListener('click', function () {
+        var isOpen = links.classList.toggle('open');
+        btn.classList.toggle('open', isOpen);
+        btn.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+    });
+
+    // Close menu when any nav link is clicked (smooth UX)
+    links.querySelectorAll('a').forEach(function (a) {
+        a.addEventListener('click', function () {
+            links.classList.remove('open');
+            btn.classList.remove('open');
+            btn.setAttribute('aria-expanded', 'false');
+        });
+    });
+
+    // Close menu when clicking outside the navbar
+    document.addEventListener('click', function (e) {
+        if (!e.target.closest('.navbar')) {
+            links.classList.remove('open');
+            btn.classList.remove('open');
+            btn.setAttribute('aria-expanded', 'false');
+        }
+    });
+})();
+</script>
