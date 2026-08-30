@@ -281,12 +281,23 @@ require_once '../includes/header.php';
                 <div class="form-group">
                     <label for="add_date">📅 Date</label>
                     <input type="date" id="add_date" name="appointment_date"
-                           class="form-control" min="<?= date('Y-m-d') ?>" required>
+                           class="form-control"
+                           min="<?= date('Y-m-d') ?>"
+                           max="<?= date('Y-m-d', strtotime('+3 months')) ?>"
+                           required>
+                    <small style="color:var(--text-light);font-size:.76rem;">
+                        Today to <?= date('d M Y', strtotime('+3 months')) ?>
+                    </small>
                 </div>
                 <div class="form-group">
                     <label for="add_time">⏰ Time</label>
                     <input type="time" id="add_time" name="appointment_time"
-                           class="form-control" required>
+                           class="form-control"
+                           min="08:00" max="20:00" step="900"
+                           required>
+                    <small id="add_time_hint" style="color:var(--text-light);font-size:.76rem;">
+                        OPD: 8:00 AM – 8:00 PM
+                    </small>
                 </div>
             </div>
             <div class="form-group">
@@ -344,12 +355,23 @@ require_once '../includes/header.php';
                 <div class="form-group">
                     <label for="edit_date">📅 Date</label>
                     <input type="date" id="edit_date" name="appointment_date"
-                           class="form-control" required>
+                           class="form-control"
+                           min="<?= date('Y-m-d') ?>"
+                           max="<?= date('Y-m-d', strtotime('+3 months')) ?>"
+                           required>
+                    <small style="color:var(--text-light);font-size:.76rem;">
+                        Today to <?= date('d M Y', strtotime('+3 months')) ?>
+                    </small>
                 </div>
                 <div class="form-group">
                     <label for="edit_time">⏰ Time</label>
                     <input type="time" id="edit_time" name="appointment_time"
-                           class="form-control" required>
+                           class="form-control"
+                           min="08:00" max="20:00" step="900"
+                           required>
+                    <small id="edit_time_hint" style="color:var(--text-light);font-size:.76rem;">
+                        OPD: 8:00 AM – 8:00 PM
+                    </small>
                 </div>
             </div>
             <div class="form-group">
@@ -371,12 +393,64 @@ require_once '../includes/header.php';
 
 <script src="<?= BASE_URL ?>/frontend/js/main.js"></script>
 <script>
+// ── Appointment date/time dynamic validation ──────────────────
+(function () {
+    var todayStr = '<?= date('Y-m-d') ?>';
+
+    // Current time rounded up to next 15-min slot
+    var nowH = <?= (int)date('H') ?>;
+    var nowM = <?= (int)date('i') ?>;
+    var rem  = nowM % 15;
+    if (rem !== 0) nowM = nowM + (15 - rem);
+    if (nowM >= 60) { nowH += 1; nowM = 0; }
+    if (nowH >= 20) nowH = 8;
+    var minToday = pad(nowH) + ':' + pad(nowM);
+
+    function pad(n) { return n < 10 ? '0' + n : '' + n; }
+
+    function bindDateTimeFields(dateId, timeId, hintId) {
+        var dateEl = document.getElementById(dateId);
+        var timeEl = document.getElementById(timeId);
+        var hint   = document.getElementById(hintId);
+        if (!dateEl || !timeEl) return;
+
+        function update() {
+            if (dateEl.value === todayStr) {
+                timeEl.min = minToday;
+                if (timeEl.value && timeEl.value <= minToday) timeEl.value = '';
+                if (hint) {
+                    hint.textContent = 'Today: select after ' + formatAMPM(minToday) + ' | OPD closes 8 PM';
+                    hint.style.color = '#f57c00';
+                }
+            } else {
+                timeEl.min = '08:00';
+                if (hint) { hint.textContent = 'OPD: 8:00 AM - 8:00 PM'; hint.style.color = ''; }
+            }
+        }
+
+        dateEl.addEventListener('change', update);
+        update();
+    }
+
+    function formatAMPM(t) {
+        var p = t.split(':'), h = parseInt(p[0]), m = p[1];
+        var a = h >= 12 ? 'PM' : 'AM';
+        h = h % 12 || 12;
+        return h + ':' + m + ' ' + a;
+    }
+
+    bindDateTimeFields('add_date',  'add_time',  'add_time_hint');
+    bindDateTimeFields('edit_date', 'edit_time', 'edit_time_hint');
+})();
+
+// ── Open edit modal and populate fields ───────────────────────
 function openEditModal(apptId, patientId, doctorId, date, time, status) {
     document.getElementById('edit_appt_id').value = apptId;
     document.getElementById('edit_date').value    = date;
     document.getElementById('edit_time').value    = time;
     setSelectValue('edit_patient', patientId);
     setSelectValue('edit_doctor',  doctorId);
+
     setSelectValue('edit_status',  status);
     openModal('editApptModal');
 }
