@@ -258,8 +258,8 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                        id="username"
                        name="username"
                        class="login-input"
-                       placeholder="admin"
-                       value="admin"
+                       placeholder="Enter username"
+                       value=""
                        required
                        autocomplete="username">
             </div>
@@ -270,8 +270,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
                        id="password"
                        name="password"
                        class="login-input"
-                       placeholder="admin123"
-                       value="admin123"
+                       placeholder="Enter password"
                        required
                        autocomplete="current-password">
             </div>
@@ -281,15 +280,6 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
             </button>
 
         </form>
-
-        <!-- Default credentials info -->
-        <div class="credentials-hint">
-            <strong>Default Credentials</strong>
-            <div class="cred-row">
-                <span class="cred-item">👤 admin</span>
-                <span class="cred-item">🔑 admin123</span>
-            </div>
-        </div>
 
         <!-- Back to Home -->
         <a href="<?= BASE_URL ?>/" class="back-home">
