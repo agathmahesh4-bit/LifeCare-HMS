@@ -1,0 +1,1586 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>BCA Semester 5 Project Report - Hospital Management System</title>
+    <style>
+        /* ── Academic Print & Page Setup ── */
+        @page {
+            size: A4;
+            margin: 10mm 12mm;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Times New Roman', Times, serif;
+            font-size: 11pt;
+            line-height: 1.5;
+            color: #111;
+            background: #eef2f5;
+        }
+
+        /* ── Individual Academic Sheet (A4 Dimensions) ── */
+        .report-page {
+            width: 210mm;
+            min-height: 297mm;
+            padding: 14mm 16mm;
+            margin: 18px auto;
+            background: #ffffff;
+            position: relative;
+            box-shadow: 0 4px 18px rgba(0,0,0,0.12);
+            border: 2px solid #111;
+        }
+
+        /* Academic Inner Border matching College Guidelines */
+        .page-inner-border {
+            border: 1px solid #333;
+            padding: 16px 20px;
+            min-height: 265mm;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .page-content {
+            flex: 1;
+        }
+
+        @media print {
+            body {
+                background: none;
+            }
+            .report-page {
+                width: 100%;
+                min-height: 100vh;
+                margin: 0;
+                box-shadow: none;
+                page-break-after: always;
+                border: 2px solid #000;
+            }
+            .no-print {
+                display: none !important;
+            }
+        }
+
+        /* ── Headings ── */
+        h1, h2, h3, h4, h5 {
+            font-family: 'Times New Roman', Times, serif;
+            font-weight: bold;
+            color: #000;
+        }
+
+        .main-heading {
+            font-size: 17pt;
+            text-align: center;
+            text-transform: uppercase;
+            text-decoration: underline;
+            margin-bottom: 18px;
+            letter-spacing: 0.8px;
+        }
+
+        .sub-heading {
+            font-size: 13pt;
+            text-decoration: underline;
+            margin-top: 14px;
+            margin-bottom: 8px;
+        }
+
+        .section-title {
+            font-size: 11.5pt;
+            font-weight: bold;
+            margin-top: 10px;
+            margin-bottom: 4px;
+        }
+
+        p {
+            text-align: justify;
+            margin-bottom: 8px;
+            text-indent: 24px;
+        }
+
+        .no-indent {
+            text-indent: 0;
+        }
+
+        ul, ol {
+            margin-left: 32px;
+            margin-bottom: 8px;
+        }
+
+        li {
+            margin-bottom: 4px;
+            text-align: justify;
+        }
+
+        /* ── Academic Tables ── */
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            margin: 10px 0;
+            font-size: 9.5pt;
+        }
+
+        table, th, td {
+            border: 1px solid #222;
+        }
+
+        th {
+            background-color: #f2f2f2;
+            padding: 6px 8px;
+            text-align: left;
+            font-weight: bold;
+        }
+
+        td {
+            padding: 5px 8px;
+            vertical-align: top;
+        }
+
+        .center-text {
+            text-align: center;
+        }
+
+        /* ── Diagrams & Code Blocks ── */
+        .diagram-container {
+            border: 1px solid #555;
+            background: #fafafa;
+            padding: 10px;
+            margin: 8px 0;
+            text-align: center;
+            font-family: monospace;
+            white-space: pre;
+            font-size: 8.5pt;
+            line-height: 1.25;
+            overflow-x: auto;
+        }
+
+        .code-container {
+            border: 1px solid #999;
+            background: #fdfdfd;
+            padding: 8px 12px;
+            margin: 8px 0;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 8.5pt;
+            line-height: 1.35;
+            white-space: pre-wrap;
+            border-left: 3px solid #1a73e8;
+        }
+
+        .screenshot-box {
+            border: 2px dashed #666;
+            background: #fbfbfb;
+            padding: 22px 14px;
+            text-align: center;
+            font-weight: bold;
+            color: #333;
+            margin: 10px 0;
+            font-size: 10.5pt;
+        }
+
+        .page-footer {
+            text-align: center;
+            font-size: 9pt;
+            border-top: 1px solid #777;
+            padding-top: 4px;
+            margin-top: 6px;
+        }
+
+        /* ── Floating Print Button ── */
+        .action-bar {
+            position: fixed;
+            top: 14px;
+            right: 25px;
+            z-index: 9999;
+            background: #1a73e8;
+            color: #fff;
+            padding: 10px 22px;
+            border-radius: 8px;
+            font-family: Arial, sans-serif;
+            font-weight: bold;
+            cursor: pointer;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.35);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        .action-bar:hover {
+            background: #1557b0;
+        }
+    </style>
+</head>
+<body>
+
+<div class="action-bar no-print" onclick="window.print()">
+    🖨️ Print / Save as PDF
+</div>
+
+<!-- ============================================================
+     PAGE 1: COVER PAGE
+     ============================================================ -->
+<div class="report-page">
+    <div class="page-inner-border" style="justify-content: center; text-align: center;">
+        <div>
+            <h3 style="font-size: 13pt; letter-spacing: 1px; margin-bottom: 8px;">A PROJECT REPORT ON</h3>
+            <h1 style="font-size: 24pt; text-transform: uppercase; color: #1a5276; margin: 14px 0; border-top: 2px solid #1a5276; border-bottom: 2px solid #1a5276; padding: 12px 0;">
+                HOSPITAL MANAGEMENT SYSTEM
+            </h1>
+            <p class="no-indent" style="font-size: 11.5pt; font-style: italic; margin-bottom: 20px;">
+                (LifeCare Hospital Web Portal)
+            </p>
+
+            <div style="margin: 25px auto; width: 120px; height: 120px; border-radius: 50%; border: 3px solid #1a5276; display: flex; align-items: center; justify-content: center; font-size: 42pt;">
+                🏥
+            </div>
+
+            <p class="no-indent" style="font-size: 11.5pt; margin-top: 20px;">
+                Submitted in Partial Fulfillment for the Degree of<br>
+                <strong>BACHELOR OF COMPUTER APPLICATIONS (B.C.A.)</strong><br>
+                <strong>SEMESTER - 5</strong>
+            </p>
+
+            <div style="margin: 22px 0;">
+                <p class="no-indent" style="font-size: 10.5pt; margin-bottom: 5px;"><strong>AFFILIATED WITH:</strong></p>
+                <h2 style="font-size: 12.5pt;">BHAKTA KAVI NARSINH MEHTA UNIVERSITY (BKNMU), JUNAGADH</h2>
+            </div>
+
+            <div style="display: flex; justify-content: space-between; text-align: left; margin: 30px 15px 10px;">
+                <div>
+                    <p class="no-indent"><strong>DEVELOPED BY:</strong></p>
+                    <p class="no-indent" style="line-height: 1.6; font-size: 11pt;">
+                        1. <strong>Mahesh Agath</strong><br>
+                        2. <strong>Chauhan Malde</strong><br>
+                        3. <strong>Rathod Pankaj</strong>
+                    </p>
+                </div>
+                <div style="text-align: right;">
+                    <p class="no-indent"><strong>PROJECT GUIDED BY:</strong></p>
+                    <p class="no-indent" style="line-height: 1.6; font-size: 11pt;">
+                        <strong>Dr. Nirav Dattani</strong><br>
+                        Department of Computer Science
+                    </p>
+                </div>
+            </div>
+
+            <div style="margin-top: 25px; border-top: 1px solid #555; padding-top: 10px;">
+                <h2 style="font-size: 13.5pt;">DR. V. R. GODHANIYA I.T. COLLEGE</h2>
+                <p class="no-indent" style="font-size: 10.5pt;">PORBANDAR - 360575, GUJARAT</p>
+                <p class="no-indent" style="font-size: 10pt; margin-top: 4px;">ACADEMIC YEAR: 2026 - 2027</p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!-- ============================================================
+     PAGE 2: CERTIFICATE
+     ============================================================ -->
+<div class="report-page">
+    <div class="page-inner-border">
+        <div class="page-content">
+            <div style="text-align: center; border-bottom: 2px solid #222; padding-bottom: 8px; margin-bottom: 16px;">
+                <h2 style="font-size: 15pt;">DR. V. R. GODHANIYA I.T. COLLEGE</h2>
+                <p class="no-indent" style="font-size: 10pt;">(Affiliated to Bhakta Kavi Narsinh Mehta University, Junagadh)</p>
+                <p class="no-indent" style="font-size: 10pt;">MG Road, Porbandar - 360575, Gujarat</p>
+            </div>
+
+            <h1 class="main-heading" style="margin-top: 12px; margin-bottom: 20px;">CERTIFICATE</h1>
+
+            <p style="line-height: 1.8; font-size: 11.5pt;">
+                This is to certify that the project entitled <strong>"HOSPITAL MANAGEMENT SYSTEM"</strong> has been successfully carried out and submitted by:
+            </p>
+
+            <div style="margin: 16px 0 16px 40px; line-height: 1.9; font-size: 12pt;">
+                <strong>1. Mahesh Agath</strong> &nbsp;&nbsp;&nbsp; (BCA Semester - 5)<br>
+                <strong>2. Chauhan Malde</strong> &nbsp;&nbsp;&nbsp; (BCA Semester - 5)<br>
+                <strong>3. Rathod Pankaj</strong> &nbsp;&nbsp;&nbsp; (BCA Semester - 5)
+            </div>
+
+            <p style="line-height: 1.8; font-size: 11.5pt;">
+                Students of <strong>Bachelor of Computer Application (B.C.A.) Semester - 5</strong> at <strong>Dr. V. R. Godhaniya I.T. College, Porbandar</strong> in partial fulfillment of the requirements for the award of degree by <strong>Bhakta Kavi Narsinh Mehta University (BKNMU), Junagadh</strong> during the academic year 2026 - 2027.
+            </p>
+
+            <p style="line-height: 1.8; font-size: 11.5pt;">
+                It is further certified that this project is an authentic record of genuine practical work carried out under the supervision and guidance of <strong>Dr. Nirav Dattani</strong>. The results embodied in this project report have not been submitted to any other university or institute for the award of any other degree or diploma.
+            </p>
+
+            <div style="margin-top: 50px; display: flex; justify-content: space-between; text-align: center;">
+                <div style="width: 140px;">
+                    <br><br>
+                    <p class="no-indent" style="border-top: 1px dashed #000; padding-top: 5px;"><strong>Dr. Nirav Dattani</strong><br>(Project Guide)</p>
+                </div>
+                <div style="width: 140px;">
+                    <br><br>
+                    <p class="no-indent" style="border-top: 1px dashed #000; padding-top: 5px;"><strong>Head of Dept.</strong><br>(Computer Science)</p>
+                </div>
+                <div style="width: 140px;">
+                    <br><br>
+                    <p class="no-indent" style="border-top: 1px dashed #000; padding-top: 5px;"><strong>Principal</strong><br>(College Seal)</p>
+                </div>
+            </div>
+
+            <div style="margin-top: 40px; display: flex; justify-content: space-between;">
+                <p class="no-indent"><strong>Place:</strong> Porbandar</p>
+                <p class="no-indent"><strong>External Examiner Signature:</strong> ___________________</p>
+            </div>
+            <div style="margin-top: 4px;">
+                <p class="no-indent"><strong>Date:</strong> ___ / ___ / 2026</p>
+            </div>
+        </div>
+        <div class="page-footer">1 | Page</div>
+    </div>
+</div>
+
+<!-- ============================================================
+     PAGE 3: PREFACE & ACKNOWLEDGEMENT
+     ============================================================ -->
+<div class="report-page">
+    <div class="page-inner-border">
+        <div class="page-content">
+            <h1 class="main-heading">PREFACE</h1>
+            <p>
+                We are pleased to present this comprehensive project documentation on the web-based software application named <strong>"Hospital Management System"</strong>, developed at the Department of Computer Science, <strong>Dr. V. R. Godhaniya I.T. College, Porbandar</strong>, affiliated with <strong>Bhakta Kavi Narsinh Mehta University (BKNMU)</strong>, as part of our Fifth Semester curriculum in Bachelor of Computer Applications.
+            </p>
+            <p>
+                The primary purpose of developing this academic project is to gain rigorous hands-on exposure to practical software engineering methodologies. Through this project, we experienced every phase of the Software Development Life Cycle (SDLC)—including requirement analysis, architectural design, database modeling, normalization in MySQL, front-end interface development using HTML5, CSS3, and JavaScript, backend scripting in PHP, and systematic software testing.
+            </p>
+            <p>
+                This project report provides a complete, transparent, and structured overview of the entire system. It covers functional requirements, UML diagrams, entity-relationship models, data flow diagrams, data dictionaries, implementation highlights, test cases, and user interface snapshots. We have drafted this report in clear, concise language to ensure readability for viva examinations and technical reviews.
+            </p>
+
+            <h1 class="main-heading" style="margin-top: 25px;">ACKNOWLEDGEMENT</h1>
+            <p>
+                The successful completion and final outcome of this project required invaluable guidance, cooperation, and assistance from many respected personalities. We consider ourselves extremely fortunate to have received such guidance throughout our project tenure.
+            </p>
+            <p>
+                First and foremost, we express our heartfelt gratitude and deep respect to our project guide, <strong>Dr. Nirav Dattani</strong>, for granting us the opportunity to develop this project and for providing continuous technical insights, constructive feedback, and encouragement that enabled us to complete the project smoothly on time.
+            </p>
+            <p>
+                We also express our sincere gratitude to the Management, Principal, and faculty members of <strong>Dr. V. R. Godhaniya I.T. College, Porbandar</strong>, for providing well-maintained computer lab infrastructure, high-speed connectivity, and an encouraging academic atmosphere.
+            </p>
+            <p>
+                We thank <strong>Bhakta Kavi Narsinh Mehta University (BKNMU)</strong> for including practical web development projects in the BCA syllabus, allowing us to implement our technical creativity in real-world applications.
+            </p>
+            <p>
+                Lastly, we extend our sincere thanks to our parents, family members, classmates, and friends for their continuous moral support and motivation.
+            </p>
+
+            <div style="margin-top: 20px; text-align: right;">
+                <p class="no-indent"><strong>Mahesh Agath</strong></p>
+                <p class="no-indent"><strong>Chauhan Malde</strong></p>
+                <p class="no-indent"><strong>Rathod Pankaj</strong></p>
+                <p class="no-indent" style="font-size: 10pt; color: #444;">B.C.A. Semester - 5 Students</p>
+            </div>
+        </div>
+        <div class="page-footer">2 | Page</div>
+    </div>
+</div>
+
+<!-- ============================================================
+     PAGE 4: INDEX / TABLE OF CONTENTS
+     ============================================================ -->
+<div class="report-page">
+    <div class="page-inner-border">
+        <div class="page-content">
+            <h1 class="main-heading">INDEX</h1>
+
+            <table>
+                <thead>
+                    <tr>
+                        <th style="width: 12%; text-align: center;">Sr. No.</th>
+                        <th style="width: 73%;">Topic Name</th>
+                        <th style="width: 15%; text-align: center;">Page No.</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr><td class="center-text">1</td><td>Certificate</td><td class="center-text">1</td></tr>
+                    <tr><td class="center-text">2</td><td>Preface</td><td class="center-text">2</td></tr>
+                    <tr><td class="center-text">3</td><td>Acknowledgement</td><td class="center-text">2</td></tr>
+                    <tr><td class="center-text">4</td><td>Index / Table of Contents</td><td class="center-text">3</td></tr>
+                    <tr><td class="center-text">5</td><td>Project Profile</td><td class="center-text">4</td></tr>
+                    <tr><td class="center-text">6</td><td>Abstract of Project (Brief System Background)</td><td class="center-text">5</td></tr>
+                    <tr><td class="center-text">7</td><td>Scope and Objectives of Project</td><td class="center-text">6</td></tr>
+                    <tr><td class="center-text">8</td><td>Feasibility Study (Technical, Economic, Operational)</td><td class="center-text">7</td></tr>
+                    <tr><td class="center-text">9</td><td>System Analysis &amp; Designing (Requirements &amp; Specs)</td><td class="center-text">8</td></tr>
+                    <tr><td class="center-text">10</td><td>UML / System Diagrams (Use Case, Class, Activity Diagrams)</td><td class="center-text">9</td></tr>
+                    <tr><td class="center-text">11</td><td>Project Development Life Cycle (SDLC)</td><td class="center-text">11</td></tr>
+                    <tr><td class="center-text">12</td><td>Entity-Relationship (ER) Diagram</td><td class="center-text">12</td></tr>
+                    <tr><td class="center-text">13</td><td>Data Flow Diagrams (DFD Level 0 &amp; Level 1)</td><td class="center-text">13</td></tr>
+                    <tr><td class="center-text">14</td><td>Database Creation &amp; Data Dictionary</td><td class="center-text">14</td></tr>
+                    <tr><td class="center-text">15</td><td>Database Normalization (1NF, 2NF, 3NF)</td><td class="center-text">16</td></tr>
+                    <tr><td class="center-text">16</td><td>Software Testing (Methodologies &amp; Test Cases)</td><td class="center-text">17</td></tr>
+                    <tr><td class="center-text">17</td><td>User Interface Designs &amp; Screen Snapshots</td><td class="center-text">19</td></tr>
+                    <tr><td class="center-text">18</td><td>Implementation Code &amp; Architectural Snippets</td><td class="center-text">25</td></tr>
+                    <tr><td class="center-text">19</td><td>Conclusion</td><td class="center-text">29</td></tr>
+                    <tr><td class="center-text">20</td><td>Future Enhancements</td><td class="center-text">30</td></tr>
+                    <tr><td class="center-text">21</td><td>Bibliography &amp; References</td><td class="center-text">31</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="page-footer">3 | Page</div>
+    </div>
+</div>
+
+<!-- ============================================================
+     PAGE 5: PROJECT PROFILE
+     ============================================================ -->
+<div class="report-page">
+    <div class="page-inner-border">
+        <div class="page-content">
+            <h1 class="main-heading">PROJECT PROFILE</h1>
+
+            <table>
+                <tbody>
+                    <tr>
+                        <td style="width: 32%; font-weight: bold;">Project Title</td>
+                        <td style="width: 68%;"><strong>Hospital Management System (LifeCare HMS)</strong></td>
+                    </tr>
+                    <tr>
+                        <td style="font-weight: bold;">Front End Technologies</td>
+                        <td>HTML5, CSS3, Modern JavaScript (Vanilla ES6)</td>
+                    </tr>
+                    <tr>
+                        <td style="font-weight: bold;">Back End Technology</td>
+                        <td>Core PHP (Procedural with MySQLi)</td>
+                    </tr>
+                    <tr>
+                        <td style="font-weight: bold;">Database Server</td>
+                        <td>MySQL 8.0 / MariaDB through phpMyAdmin</td>
+                    </tr>
+                    <tr>
+                        <td style="font-weight: bold;">Web Server &amp; Environment</td>
+                        <td>Apache Web Server via XAMPP Localhost Package</td>
+                    </tr>
+                    <tr>
+                        <td style="font-weight: bold;">Integrated Development Tool</td>
+                        <td>Visual Studio Code (VS Code)</td>
+                    </tr>
+                    <tr>
+                        <td style="font-weight: bold;">Developed By</td>
+                        <td>
+                            1. <strong>Mahesh Agath</strong><br>
+                            2. <strong>Chauhan Malde</strong><br>
+                            3. <strong>Rathod Pankaj</strong>
+                        </td>
+                    </tr>
+                    <tr>
+                        <td style="font-weight: bold;">Course &amp; Semester</td>
+                        <td>Bachelor of Computer Applications (B.C.A.) - Semester 5</td>
+                    </tr>
+                    <tr>
+                        <td style="font-weight: bold;">Project Guided By</td>
+                        <td><strong>Dr. Nirav Dattani</strong></td>
+                    </tr>
+                    <tr>
+                        <td style="font-weight: bold;">Institution / College</td>
+                        <td><strong>Dr. V. R. Godhaniya I.T. College, Porbandar</strong></td>
+                    </tr>
+                    <tr>
+                        <td style="font-weight: bold;">Affiliated University</td>
+                        <td>Bhakta Kavi Narsinh Mehta University (BKNMU), Junagadh</td>
+                    </tr>
+                    <tr>
+                        <td style="font-weight: bold;">Assigned Tasks &amp; Roles</td>
+                        <td>
+                            Analysis, Requirement Gathering, System Designing, Database Design, Front-End Development, Back-End Development, Database Integration, CRUD Operations, Form Validation, Testing, Debugging and Documentation.
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+
+            <h2 class="sub-heading" style="margin-top: 18px;">Core Software Modules</h2>
+            <ul>
+                <li><strong>Public Hospital Portal:</strong> Responsive home page with medical services, specialized doctor directory, facility photo gallery, emergency hotline numbers, and booking links.</li>
+                <li><strong>Public Appointment Booking:</strong> Dedicated booking page with real-time 10-digit Indian phone validation, 3-digit age limit, 3-month date boundary, dynamic OPD time slots (8:00 AM - 8:00 PM), and automated patient lookup.</li>
+                <li><strong>Admin Authentication:</strong> Secure administrative sign-in featuring MD5 password hashing and session guards.</li>
+                <li><strong>Doctor Management (CRUD):</strong> Full administration for registering physicians, assigning departments, managing contact info, and deletion prevention for active schedules.</li>
+                <li><strong>Patient Management (CRUD):</strong> Digital registration and updating of patient records.</li>
+                <li><strong>Appointment Management (CRUD):</strong> Real-time approval, status updates (Pending, Confirmed, Cancelled), and doctor slot duplicate collision prevention.</li>
+            </ul>
+        </div>
+        <div class="page-footer">4 | Page</div>
+    </div>
+</div>
+
+<!-- ============================================================
+     PAGE 6: ABSTRACT OF PROJECT
+     ============================================================ -->
+<div class="report-page">
+    <div class="page-inner-border">
+        <div class="page-content">
+            <h1 class="main-heading">ABSTRACT OF PROJECT</h1>
+
+            <p>
+                The project entitled <strong>"Hospital Management System"</strong> is an automated web application developed to modernize the daily administrative, medical, and appointment scheduling operations of a healthcare clinic or hospital. In many traditional healthcare environments, operations such as patient registration, doctor schedules, consultation slips, and medical directories are maintained manually using physical logbooks and paper files. This conventional paperwork suffers from significant drawbacks including misplaced patient records, conflicting doctor appointment slots, slow patient lookups, and substantial administrative delays.
+            </p>
+            <p>
+                To address these challenges, the <strong>Hospital Management System</strong> offers a centralized, digital relational database driven by <strong>PHP and MySQL</strong>, coupled with an intuitive, modern front-end crafted using <strong>HTML5, CSS3, and JavaScript</strong>.
+            </p>
+
+            <h2 class="sub-heading">Key Features of the System:</h2>
+            <ul>
+                <li><strong>Administrative Authentication:</strong> Secure login system requiring admin username and password, validated with MD5 encryption and protected by PHP session management.</li>
+                <li><strong>Doctor Management (CRUD):</strong> Administrators can add new doctors with departmental specializations (e.g., Cardiology, Neurology, Orthopedics, Pediatrics), update contact details, and remove records when no active appointments are linked.</li>
+                <li><strong>Patient Management (CRUD):</strong> Fast recording of patient profiles capturing age, biological gender, mobile number, and home address. Returning patients are automatically recognized by their registered phone number.</li>
+                <li><strong>Appointment Scheduling Engine:</strong> Allows both public patients and hospital receptionists to book consultation slots. The system performs slot collision verification, blocking duplicate bookings for the same doctor at the same date and time.</li>
+                <li><strong>Intelligent Form Validation:</strong> Implements live client-side JavaScript and strict server-side PHP validation:
+                    <ul>
+                        <li>Patient age is restricted to a maximum of 3 digits (1 to 999 years).</li>
+                        <li>Phone numbers are validated strictly as 10-digit Indian mobile numbers starting with 6, 7, 8, or 9 with real-time visual border feedback.</li>
+                        <li>Appointment dates are locked between the current day and the next 3 months.</li>
+                        <li>For same-day bookings, times earlier than the current time are automatically disabled, aligning strictly with hospital OPD hours (8:00 AM to 8:00 PM).</li>
+                    </ul>
+                </li>
+                <li><strong>Responsive Cross-Device Layout:</strong> Styled with custom CSS media queries and an interactive mobile drawer navigation (hamburger menu) to provide flawless usability across laptops, tablets, and smartphones.</li>
+            </ul>
+        </div>
+        <div class="page-footer">5 | Page</div>
+    </div>
+</div>
+
+<!-- ============================================================
+     PAGE 7: SCOPE OF PROJECT
+     ============================================================ -->
+<div class="report-page">
+    <div class="page-inner-border">
+        <div class="page-content">
+            <h1 class="main-heading">SCOPE OF PROJECT</h1>
+
+            <p>
+                The scope of the <strong>Hospital Management System</strong> encompasses hospital administrators, reception staff, doctors, and patients seeking medical consultations. The system replaces labor-intensive paperwork with a fast, reliable, and accessible digital portal.
+            </p>
+
+            <h2 class="sub-heading">Beneficiaries and Scope Dimensions:</h2>
+            <ul>
+                <li><strong>Hospital Administrators:</strong> Gain an instant, live overview of hospital metrics via dashboard analytical count cards (Total Doctors, Total Patients, Total Appointments, Pending/Confirmed stats). Can supervise medical staff, manage departments, and organize operations from a single screen.</li>
+                <li><strong>Reception &amp; Desk Personnel:</strong> Can record new patients in seconds, locate existing patient profiles using telephone numbers, verify doctor availability, schedule appointments, and update booking statuses from <em>Pending</em> to <em>Confirmed</em> or <em>Cancelled</em>.</li>
+                <li><strong>Doctors &amp; Specialists:</strong> Benefit from collision-free appointment schedules. Time slots are properly spaced out, preventing overcrowding in waiting rooms and ensuring organized daily consultations.</li>
+                <li><strong>Patients &amp; General Visitors:</strong> Can visit the public web portal to read hospital service offerings, inspect the doctor team with their respective departments, and submit consultation booking requests 24/7 without standing in registration queues.</li>
+            </ul>
+
+            <h2 class="sub-heading">Goals and Objectives of the System:</h2>
+            <ol>
+                <li><strong>Accuracy in Data Management:</strong> Eliminate transcription and human errors through automated server-side and client-side data validation.</li>
+                <li><strong>Easy Access to Patient Information:</strong> Enable rapid patient history lookups through indexed MySQL queries based on phone numbers.</li>
+                <li><strong>Simple Record Updating:</strong> Clean modal interfaces allowing administrators to update doctor and patient records with a single click.</li>
+                <li><strong>Efficient Hospital Administration:</strong> Provide centralized record management that reduces paperwork, physical filing cabinets, and overhead.</li>
+                <li><strong>Secure Data Management:</strong> Prevent SQL injection via input escaping and safeguard sensitive login credentials using MD5 hashing.</li>
+                <li><strong>Collision-Free Scheduling:</strong> Guarantee that two patients can never be double-booked with the same doctor at the same slot.</li>
+                <li><strong>User-Friendly Multi-Screen Interface:</strong> Provide a clean, aesthetic, responsive interface suitable for any screen resolution.</li>
+            </ol>
+        </div>
+        <div class="page-footer">6 | Page</div>
+    </div>
+</div>
+
+<!-- ============================================================
+     PAGE 8: FEASIBILITY STUDY
+     ============================================================ -->
+<div class="report-page">
+    <div class="page-inner-border">
+        <div class="page-content">
+            <h1 class="main-heading">FEASIBILITY STUDY</h1>
+
+            <p>
+                A feasibility study is a focused preliminary investigation carried out during the initial software engineering phase to determine whether the proposed software project can be practically, economically, and operationally accomplished.
+            </p>
+
+            <h2 class="sub-heading">8.1 Technical Feasibility</h2>
+            <p>
+                Technical feasibility assesses whether the system can be developed and maintained using current software engineering technologies, hardware components, and technical skills.
+            </p>
+            <ul>
+                <li><strong>Open Web Architecture:</strong> The application relies on standard web technologies: HTML5, CSS3, JavaScript, PHP, and MySQL. It runs inside modern web browsers (Chrome, Edge, Firefox) without requiring proprietary plugins.</li>
+                <li><strong>Proven Server Environment:</strong> The backend is powered by Apache Web Server and PHP running via XAMPP. This stack is robust, thoroughly documented, and widely supported across Windows and Linux platforms.</li>
+                <li><strong>Relational Database Engine:</strong> MySQL provides ACID-compliant transactions, foreign key cascades, indexing, and high query speed for medical datasets.</li>
+                <li><strong>Technical Capability:</strong> The student team possesses practical knowledge of relational database modeling, front-end styling, and procedural PHP programming as taught in the BCA Semester 5 curriculum.</li>
+            </ul>
+            <p><em>Conclusion:</em> The project is technically 100% feasible.</p>
+
+            <h2 class="sub-heading">8.2 Economic Feasibility</h2>
+            <p>
+                Economic feasibility evaluates development costs, software procurement expenses, and long-term financial returns:
+            </p>
+            <ul>
+                <li><strong>Zero Software Licensing Fees:</strong> PHP, MySQL, Apache Web Server, and phpMyAdmin are open-source and free under GNU General Public Licenses.</li>
+                <li><strong>Free Development Tooling:</strong> Visual Studio Code (VS Code) is a free code editor provided by Microsoft. XAMPP is a free local server package.</li>
+                <li><strong>Low Hardware Investment:</strong> The application requires no high-cost enterprise servers; a standard desktop PC with 4 GB RAM functions effectively as a local intranet hospital server.</li>
+            </ul>
+            <p><em>Conclusion:</em> The project is economically very viable and cost-effective.</p>
+
+            <h2 class="sub-heading">8.3 Operational Feasibility</h2>
+            <p>
+                Operational feasibility measures how smoothly the system integrates into the daily workflow of hospital personnel:
+            </p>
+            <ul>
+                <li>The interface uses clear visual typography, intuitive iconography, responsive form cards, and self-explanatory action buttons.</li>
+                <li>Real-time input validation guides users instantly (e.g., telephone inputs turn green when valid, red when invalid), minimizing human entry errors.</li>
+                <li>Reception staff require minimal training to manage patients, doctors, and appointments effectively.</li>
+            </ul>
+            <p><em>Conclusion:</em> The system is operationally sound and easily deployable.</p>
+        </div>
+        <div class="page-footer">7 | Page</div>
+    </div>
+</div>
+
+<!-- ============================================================
+     PAGE 9: SYSTEM ANALYSIS & DESIGNING
+     ============================================================ -->
+<div class="report-page">
+    <div class="page-inner-border">
+        <div class="page-content">
+            <h1 class="main-heading">SYSTEM ANALYSIS AND DESIGNING</h1>
+
+            <h2 class="sub-heading">9.1 Requirement Analysis</h2>
+            <p>
+                Requirement analysis establishes the functional capabilities the system must deliver and the non-functional qualities required for stability and performance.
+            </p>
+
+            <h3 class="section-title">A. Functional Requirements:</h3>
+            <ul>
+                <li><strong>User Authentication:</strong> Secure administrative login with MD5 password encryption and session guard against unauthorized page access.</li>
+                <li><strong>Doctor Management:</strong> Capabilities to insert new doctors, edit profile details (name, department, phone, email), view rosters, and safely delete records.</li>
+                <li><strong>Patient Registration:</strong> Recording of patient profiles capturing age, gender, telephone number, and address with automatic primary key assignment.</li>
+                <li><strong>Appointment Scheduling:</strong> Facility to choose patient, attending doctor, consultation date, and preferred time slot.</li>
+                <li><strong>Slot Collision Verification:</strong> Automated validation preventing duplicate appointments for the same doctor at the exact same date and time.</li>
+                <li><strong>Real-Time Statistical Counting:</strong> Instant numerical calculation of active doctors, patients, total appointments, and pending requests.</li>
+                <li><strong>Public Information Display:</strong> Presentation of hospital specialties, doctor team profiles, emergency contact numbers, and photo gallery.</li>
+            </ul>
+
+            <h3 class="section-title">B. Non-Functional Requirements:</h3>
+            <ul>
+                <li><strong>Usability:</strong> Minimalist, clean interface following healthcare visual guidelines (blue/teal medical color scheme).</li>
+                <li><strong>Performance:</strong> Fast page load times (&lt; 1 second on localhost) with optimized SQL queries.</li>
+                <li><strong>Security:</strong> Prevention of SQL Injection through input escaping (`mysqli_real_escape_string`), MD5 password protection, and server-side session guards.</li>
+                <li><strong>Reliability:</strong> Database referential integrity enforced using foreign keys with `ON DELETE CASCADE`.</li>
+                <li><strong>Maintainability:</strong> Modular code architecture separating configuration (`backend/config/`), business logic, and UI templates (`frontend/`).</li>
+            </ul>
+
+            <h2 class="sub-heading">9.2 Hardware Requirements</h2>
+            <table>
+                <thead>
+                    <tr><th>Component</th><th>Minimum Requirement</th><th>Recommended Specification</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td><strong>Processor</strong></td><td>Intel Core 2 Duo / AMD Athlon</td><td>Intel Core i3 / i5 10th Gen or higher</td></tr>
+                    <tr><td><strong>Random Access Memory</strong></td><td>2 GB RAM</td><td>4 GB – 8 GB DDR4 RAM</td></tr>
+                    <tr><td><strong>Hard Disk Space</strong></td><td>10 GB free space</td><td>256 GB SSD with 20 GB+ free</td></tr>
+                    <tr><td><strong>Display Screen</strong></td><td>1024 x 768 Resolution</td><td>1920 x 1080 Full HD Monitor</td></tr>
+                    <tr><td><strong>Input Devices</strong></td><td>Standard Keyboard and Mouse</td><td>USB / Optical Keyboard &amp; Mouse</td></tr>
+                </tbody>
+            </table>
+
+            <h2 class="sub-heading">9.3 Software Requirements</h2>
+            <table>
+                <thead>
+                    <tr><th>Software Role</th><th>Tool / Technology Selected</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td><strong>Operating System</strong></td><td>Microsoft Windows 10 / Windows 11 (64-bit)</td></tr>
+                    <tr><td><strong>Web Server Environment</strong></td><td>XAMPP Server (Apache 2.4.x)</td></tr>
+                    <tr><td><strong>Scripting Language</strong></td><td>PHP 7.4+ / PHP 8.x</td></tr>
+                    <tr><td><strong>Database Engine</strong></td><td>MySQL 8.0 / MariaDB</td></tr>
+                    <tr><td><strong>Database Administration</strong></td><td>phpMyAdmin (Web Interface)</td></tr>
+                    <tr><td><strong>Source Code Editor</strong></td><td>Visual Studio Code (VS Code)</td></tr>
+                    <tr><td><strong>Web Browsers</strong></td><td>Google Chrome, Mozilla Firefox, Microsoft Edge</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="page-footer">8 | Page</div>
+    </div>
+</div>
+
+<!-- ============================================================
+     PAGE 10: UML / SYSTEM DIAGRAMS
+     ============================================================ -->
+<div class="report-page">
+    <div class="page-inner-border">
+        <div class="page-content">
+            <h1 class="main-heading">UML / SYSTEM DIAGRAMS</h1>
+
+            <p>
+                Unified Modeling Language (UML) diagrams provide a standardized visual model of system behavior, structural relationships, and interactive workflows between system actors and modules.
+            </p>
+
+            <h2 class="sub-heading">10.1 Use Case Diagram</h2>
+            <p>
+                The Use Case diagram depicts interactions between human actors (Administrator, Receptionist, Visitor/Patient) and core system functionalities.
+            </p>
+
+            <div class="diagram-container">
++-------------------------------------------------------------------------+
+|                  HOSPITAL MANAGEMENT SYSTEM BOUNDARY                    |
+|                                                                         |
+|  [ ACTORS ]                             [ USE CASES ]                   |
+|                                                                         |
+|   +-------+                       ( 1. Public Hospital Info )           |
+|   |       |----------------------&gt;( 2. View Doctor Directory )          |
+|   |PATIENT|----------------------&gt;( 3. Book Public Appointment )        |
+|   |VISITOR|                                                             |
+|   +-------+                                                             |
+|                                                                         |
+|   +-------+                       ( 4. Admin Authentication )           |
+|   |       |----------------------&gt;( 5. View Dashboard Statistics )      |
+|   | ADMIN |----------------------&gt;( 6. Manage Doctors CRUD )            |
+|   | /STAFF|----------------------&gt;( 7. Manage Patients CRUD )           |
+|   |       |----------------------&gt;( 8. Manage Appointments &amp; Status )    |
+|   +-------+                                                             |
++-------------------------------------------------------------------------+
+            </div>
+
+            <p><strong>Explanation of Use Cases:</strong></p>
+            <ul>
+                <li><strong>Public Visitor / Patient:</strong> Interacts with the public portal to view hospital services, browse specialized doctors, and book appointments by providing phone, age, address, and desired time slot.</li>
+                <li><strong>Administrator / Staff:</strong> Accesses the secured admin module via login credentials, views summary statistics, creates/edits/deletes doctor and patient profiles, and approves or cancels appointment requests.</li>
+            </ul>
+
+            <h2 class="sub-heading">10.2 Class Diagram</h2>
+            <p>
+                The Class diagram represents the structural architecture of the application, defining attributes, methods, and associations between primary entities.
+            </p>
+
+            <div class="diagram-container">
++---------------------+             +---------------------+
+|        Admin        |             |       Doctor        |
++---------------------+             +---------------------+
+| - id: int           |             | - doctor_id: int    |
+| - username: string  |             | - name: string      |
+| - password: string  |             | - department: string|
+| - created_at: stamp |             | - phone: string     |
++---------------------+             | - email: string     |
+| + login()           |             +---------------------+
+| + logout()          |             | + addDoctor()       |
+| + viewDashboard()   |             | + updateDoctor()    |
++---------------------+             | + deleteDoctor()    |
+                                    +---------------------+
+                                               | 1
+                                               |
+                                               | has many
+                                               v *
++---------------------+ 1         * +---------------------+
+|       Patient       |-------------|     Appointment     |
++---------------------+   schedules +---------------------+
+| - patient_id: int   |             | - appointment_id:int|
+| - name: string      |             | - patient_id: int   |
+| - age: int          |             | - doctor_id: int    |
+| - gender: string    |             | - appt_date: date   |
+| - phone: string     |             | - appt_time: time   |
+| - address: text     |             | - status: string    |
++---------------------+             +---------------------+
+| + addPatient()      |             | + bookSlot()        |
+| + updatePatient()   |             | + updateStatus()    |
+| + deletePatient()   |             | + checkCollision()  |
++---------------------+             +---------------------+
+            </div>
+        </div>
+        <div class="page-footer">9 | Page</div>
+    </div>
+</div>
+
+<!-- ============================================================
+     PAGE 11: ACTIVITY DIAGRAM
+     ============================================================ -->
+<div class="report-page">
+    <div class="page-inner-border">
+        <div class="page-content">
+            <h2 class="sub-heading">10.3 Activity Diagram</h2>
+            <p>
+                The Activity diagram illustrates the step-by-step sequential workflow executed when an administrator logs in or a patient books an appointment.
+            </p>
+
+            <div class="diagram-container">
+                    [ START: User Arrives at Website ]
+                                   |
+                                   v
+                    { Choose Interaction Mode }
+                     /                       \
+        [ Public Appointment Booking ]        [ Admin Panel Login ]
+                     |                                 |
+                     v                                 v
+        [ Fill Patient &amp; Appt Details ]        [ Enter Username &amp; Password ]
+                     |                                 |
+                     v                                 v
+        { Client JS Validation }              { Verify with Database }
+         /                \                     /                  \
+   (Errors)             (Valid)            (Invalid)             (Valid)
+      |                    |                   |                    |
+[Show Alert]       { Check Doctor Slot }  [Show Error]      [Create Session]
+                           |                                        |
+                   /               \                                v
+             (Slot Busy)      (Slot Free)                  [Open Dashboard]
+                  |                |                                |
+            [Alert User]    [Insert Patient &amp; Appt]                 v
+                                   |                       [Manage Modules: ]
+                                   v                       [- Doctors CRUD  ]
+                        [Display Booking ID]               [- Patients CRUD ]
+                                   |                       [- Appts CRUD    ]
+                                   |                                |
+                                   +---------------&gt;&lt;---------------+
+                                                   |
+                                                   v
+                                                [ END ]
+            </div>
+
+            <p><strong>Workflow Explanation:</strong></p>
+            <ol>
+                <li>The user accesses the portal and either proceeds with booking an appointment or navigates to Admin Login.</li>
+                <li>In Booking: The user submits patient details. JavaScript validates that age is &le; 3 digits and mobile number contains 10 digits starting with 6-9.</li>
+                <li>The server checks for date limits (within 3 months) and verifies that the doctor is not already booked for the specified slot.</li>
+                <li>In Admin Login: Input credentials are MD5 hashed and matched against the `admin` table. If valid, session flags are saved and the dashboard opens.</li>
+            </ol>
+        </div>
+        <div class="page-footer">10 | Page</div>
+    </div>
+</div>
+
+<!-- ============================================================
+     PAGE 12: PROJECT DEVELOPMENT LIFE CYCLE
+     ============================================================ -->
+<div class="report-page">
+    <div class="page-inner-border">
+        <div class="page-content">
+            <h1 class="main-heading">PROJECT DEVELOPMENT LIFE CYCLE</h1>
+
+            <p>
+                The development of the Hospital Management System followed the <strong>Classic Waterfall Model</strong> of the Software Development Life Cycle (SDLC). This sequential engineering methodology ensured structured progress from conceptualization to deployment.
+            </p>
+
+            <h2 class="sub-heading">Stages of Project Execution:</h2>
+            <ol>
+                <li>
+                    <strong>Requirement Gathering:</strong> Studied hospital workflows, consultation registers, patient intake forms, and scheduling procedures to catalog comprehensive system requirements.
+                </li>
+                <li>
+                    <strong>System Analysis:</strong> Evaluated input/output expectations, categorized requirements into functional/non-functional criteria, and proved technical, economic, and operational feasibility.
+                </li>
+                <li>
+                    <strong>System Design:</strong> Constructed high-level and low-level architectural models, Use Case diagrams, Class diagrams, Activity diagrams, and DFDs.
+                </li>
+                <li>
+                    <strong>Database Design:</strong> Identified entities (Admin, Doctors, Patients, Appointments), defined field attributes, set constraints, and performed relational normalization up to Third Normal Form (3NF).
+                </li>
+                <li>
+                    <strong>Front-End Development:</strong> Crafted user interfaces using HTML5 semantic elements, custom CSS variables, flexbox/grid styling, and dynamic modal overlays.
+                </li>
+                <li>
+                    <strong>Back-End Development:</strong> Programmed server-side scripting in procedural PHP, handling session management, CRUD operations, and MD5 authentication.
+                </li>
+                <li>
+                    <strong>Database Integration:</strong> Connected PHP with MySQL using the `mysqli` driver, configuring persistent configuration files and error-suppressed handlers.
+                </li>
+                <li>
+                    <strong>Software Testing:</strong> Executed manual testing across unit, integration, and system levels using exhaustive black box and white box test suites.
+                </li>
+                <li>
+                    <strong>Debugging &amp; Bug Fixing:</strong> Eliminated null-pointer query errors, resolved PHP strict-mode warnings, and perfected responsive hamburger navigation.
+                </li>
+                <li>
+                    <strong>Implementation &amp; Local Deployment:</strong> Deployed the project on Apache under XAMPP localhost (`/HMS/`), verified database auto-seeding, and configured GitHub version control.
+                </li>
+                <li>
+                    <strong>Documentation:</strong> Authored this comprehensive BCA project report adhering to university guidelines and academic standards.
+                </li>
+            </ol>
+        </div>
+        <div class="page-footer">11 | Page</div>
+    </div>
+</div>
+
+<!-- ============================================================
+     PAGE 13: ENTITY-RELATIONSHIP (ER) DIAGRAM
+     ============================================================ -->
+<div class="report-page">
+    <div class="page-inner-border">
+        <div class="page-content">
+            <h1 class="main-heading">ENTITY-RELATIONSHIP (ER) DIAGRAM</h1>
+
+            <p>
+                An Entity-Relationship (ER) Diagram models the database layout visually, showing tables as entities, table columns as attributes, and relationships between tables via primary and foreign keys.
+            </p>
+
+            <div class="diagram-container">
+       +-----------------------+              +-----------------------+
+       |        ADMIN          |              |        DOCTORS        |
+       +-----------------------+              +-----------------------+
+       | * id (PK)             |              | * doctor_id (PK)      |
+       |   username            |              |   name                |
+       |   password            |              |   department          |
+       |   created_at          |              |   phone               |
+       +-----------------------+              |   email               |
+                                              |   created_at          |
+                                              +-----------------------+
+                                                          | 1
+                                                          |
+                                                          | receives
+                                                          v N
++-----------------------+ 1            N      +-----------------------+
+|       PATIENTS        |--------------------&lt;|     APPOINTMENTS      |
++-----------------------+      books          +-----------------------+
+| * patient_id (PK)     |                     | * appointment_id (PK) |
+|   name                |                     | # patient_id (FK)     |
+|   age                 |                     | # doctor_id (FK)      |
+|   gender              |                     |   appointment_date    |
+|   phone (Unique ID)   |                     |   appointment_time    |
+|   address             |                     |   status              |
+|   created_at          |                     |   created_at          |
++-----------------------+                     +-----------------------+
+            </div>
+
+            <h2 class="sub-heading">Relationship Analysis &amp; Cardinality:</h2>
+            <ul>
+                <li><strong>DOCTORS to APPOINTMENTS (1 : N):</strong> One doctor can have multiple scheduled appointments with various patients. Each appointment is assigned to exactly one doctor.</li>
+                <li><strong>PATIENTS to APPOINTMENTS (1 : N):</strong> One registered patient can book multiple appointments over time for consultations. Each appointment record references one patient.</li>
+                <li><strong>ADMIN:</strong> Operates as an independent authentication and supervisory entity managing all doctors, patients, and appointment logs.</li>
+                <li><strong>Foreign Key Enforcement:</strong>
+                    <ul>
+                        <li>`appointments.patient_id` references `patients.patient_id` (`ON DELETE CASCADE`).</li>
+                        <li>`appointments.doctor_id` references `doctors.doctor_id` (`ON DELETE CASCADE`).</li>
+                    </ul>
+                </li>
+            </ul>
+        </div>
+        <div class="page-footer">12 | Page</div>
+    </div>
+</div>
+
+<!-- ============================================================
+     PAGE 14: DATA FLOW DIAGRAMS (DFD)
+     ============================================================ -->
+<div class="report-page">
+    <div class="page-inner-border">
+        <div class="page-content">
+            <h1 class="main-heading">DATA FLOW DIAGRAM (DFD)</h1>
+
+            <p>
+                A Data Flow Diagram (DFD) illustrates how data enters the system, progresses through computational processes, and is stored in database tables.
+            </p>
+
+            <h2 class="sub-heading">DFD Level 0 (Context Level Diagram)</h2>
+            <div class="diagram-container">
+  +---------------+   Login Credentials, Management Commands   +-----------------+
+  |               |===========================================&gt;|                 |
+  | ADMINISTRATOR |&lt;===========================================|                 |
+  |               |       Dashboard Reports, Records Data      |                 |
+  +---------------+                                            |    0.0          |
+                                                               |  HOSPITAL       |
+                                                               | MANAGEMENT      |
+  +---------------+         Booking Request, Patient Data      |  SYSTEM         |
+  |    PATIENT    |===========================================&gt;|                 |
+  |  / VISITOR    |&lt;===========================================|                 |
+  +---------------+       Booking Confirmation Slip, Doctor Info|                 |
+                                                               +-----------------+
+                                                                       ||
+                                                                       || Read / Write
+                                                                       v|
+                                                               +-----------------+
+                                                               |   HOSPITAL_DB   |
+                                                               +-----------------+
+            </div>
+
+            <h2 class="sub-heading">DFD Level 1 (Detailed Sub-Processes)</h2>
+            <div class="diagram-container">
+   [Admin] ---&gt; ( 1.0 Admin Login ) &lt;===&gt; [D1: admin]
+                       |
+                       v (Session Validated)
+            +----------+----------+
+            |                     |
+            v                     v
+ ( 2.0 Doctor Mgmt )     ( 3.0 Patient Mgmt )
+   [D2: doctors]           [D3: patients]
+            |                     |
+            +----------+----------+
+                       |
+                       v
+         ( 4.0 Appointment Scheduling ) &lt;===&gt; [D4: appointments]
+                       ^
+                       | (Booking Data)
+                   [Patient]
+            </div>
+            <p><strong>Level 1 Sub-Processes:</strong></p>
+            <ul>
+                <li><strong>1.0 Authentication:</strong> Validates user credentials against `D1: admin` and establishes sessions.</li>
+                <li><strong>2.0 Doctor Management:</strong> Inserts, modifies, or deletes medical specialist records in `D2: doctors`.</li>
+                <li><strong>3.0 Patient Management:</strong> Stores and updates demographic patient details in `D3: patients`.</li>
+                <li><strong>4.0 Appointment Processing:</strong> Validates time slots and registers booking records in `D4: appointments`.</li>
+            </ul>
+        </div>
+        <div class="page-footer">13 | Page</div>
+    </div>
+</div>
+
+<!-- ============================================================
+     PAGE 15: DATABASE CREATION & DATA DICTIONARY
+     ============================================================ -->
+<div class="report-page">
+    <div class="page-inner-border">
+        <div class="page-content">
+            <h1 class="main-heading">DATABASE CREATION</h1>
+
+            <p>
+                The relational database for the project is named <strong>`hospital_db`</strong>. It was constructed and configured using MySQL via the phpMyAdmin web administration interface. The database uses the `utf8mb4` character set to ensure full unicode support and the `InnoDB` storage engine to enforce foreign key constraints.
+            </p>
+
+            <h2 class="sub-heading">Data Dictionary: Table Schemas</h2>
+
+            <h3 class="section-title">1. Table Name: `admin` (System Authentication)</h3>
+            <table>
+                <thead>
+                    <tr><th>Field Name</th><th>Data Type</th><th>Constraints</th><th>Default</th><th>Description</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>`id`</td><td>INT</td><td>PRIMARY KEY, AUTO_INC</td><td>None</td><td>Unique internal Admin identifier</td></tr>
+                    <tr><td>`username`</td><td>VARCHAR(50)</td><td>UNIQUE, NOT NULL</td><td>None</td><td>Admin login username</td></tr>
+                    <tr><td>`password`</td><td>VARCHAR(255)</td><td>NOT NULL</td><td>None</td><td>MD5 hashed login password</td></tr>
+                    <tr><td>`created_at`</td><td>TIMESTAMP</td><td>NOT NULL</td><td>CURRENT_TIMESTAMP</td><td>Account creation date &amp; time</td></tr>
+                </tbody>
+            </table>
+
+            <h3 class="section-title">2. Table Name: `doctors` (Medical Personnel Registry)</h3>
+            <table>
+                <thead>
+                    <tr><th>Field Name</th><th>Data Type</th><th>Constraints</th><th>Default</th><th>Description</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>`doctor_id`</td><td>INT</td><td>PRIMARY KEY, AUTO_INC</td><td>None</td><td>Unique Doctor identifier</td></tr>
+                    <tr><td>`name`</td><td>VARCHAR(100)</td><td>NOT NULL</td><td>None</td><td>Doctor full name and title</td></tr>
+                    <tr><td>`department`</td><td>VARCHAR(100)</td><td>NOT NULL</td><td>None</td><td>Medical department / specialty</td></tr>
+                    <tr><td>`phone`</td><td>VARCHAR(15)</td><td>NOT NULL</td><td>None</td><td>Contact mobile telephone number</td></tr>
+                    <tr><td>`email`</td><td>VARCHAR(100)</td><td>NOT NULL</td><td>None</td><td>Official email address</td></tr>
+                    <tr><td>`created_at`</td><td>TIMESTAMP</td><td>NOT NULL</td><td>CURRENT_TIMESTAMP</td><td>Date added to database</td></tr>
+                </tbody>
+            </table>
+
+            <h3 class="section-title">3. Table Name: `patients` (Patient Demographics)</h3>
+            <table>
+                <thead>
+                    <tr><th>Field Name</th><th>Data Type</th><th>Constraints</th><th>Default</th><th>Description</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>`patient_id`</td><td>INT</td><td>PRIMARY KEY, AUTO_INC</td><td>None</td><td>Unique Patient registration ID</td></tr>
+                    <tr><td>`name`</td><td>VARCHAR(100)</td><td>NOT NULL</td><td>None</td><td>Full name of the patient</td></tr>
+                    <tr><td>`age`</td><td>INT</td><td>NOT NULL</td><td>None</td><td>Age in years (1 - 999)</td></tr>
+                    <tr><td>`gender`</td><td>ENUM</td><td>'Male','Female','Other'</td><td>None</td><td>Biological gender</td></tr>
+                    <tr><td>`phone`</td><td>VARCHAR(15)</td><td>NOT NULL</td><td>None</td><td>10-digit Indian mobile number</td></tr>
+                    <tr><td>`address`</td><td>TEXT</td><td>NOT NULL</td><td>None</td><td>Full residential address</td></tr>
+                    <tr><td>`created_at`</td><td>TIMESTAMP</td><td>NOT NULL</td><td>CURRENT_TIMESTAMP</td><td>Timestamp of registration</td></tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="page-footer">14 | Page</div>
+    </div>
+</div>
+
+<!-- ============================================================
+     PAGE 16: DATA DICTIONARY CONTINUED & NORMALIZATION
+     ============================================================ -->
+<div class="report-page">
+    <div class="page-inner-border">
+        <div class="page-content">
+            <h3 class="section-title">4. Table Name: `appointments` (Consultation Bookings)</h3>
+            <table>
+                <thead>
+                    <tr><th>Field Name</th><th>Data Type</th><th>Constraints</th><th>Default</th><th>Description</th></tr>
+                </thead>
+                <tbody>
+                    <tr><td>`appointment_id`</td><td>INT</td><td>PRIMARY KEY, AUTO_INC</td><td>None</td><td>Unique appointment slip ID</td></tr>
+                    <tr><td>`patient_id`</td><td>INT</td><td>FOREIGN KEY, NOT NULL</td><td>None</td><td>References `patients.patient_id`</td></tr>
+                    <tr><td>`doctor_id`</td><td>INT</td><td>FOREIGN KEY, NOT NULL</td><td>None</td><td>References `doctors.doctor_id`</td></tr>
+                    <tr><td>`appointment_date`</td><td>DATE</td><td>NOT NULL</td><td>None</td><td>Scheduled consultation date</td></tr>
+                    <tr><td>`appointment_time`</td><td>TIME</td><td>NOT NULL</td><td>None</td><td>Scheduled consultation time</td></tr>
+                    <tr><td>`status`</td><td>ENUM</td><td>'Pending','Confirmed','Cancelled'</td><td>'Pending'</td><td>Current progress status</td></tr>
+                    <tr><td>`created_at`</td><td>TIMESTAMP</td><td>NOT NULL</td><td>CURRENT_TIMESTAMP</td><td>Booking transaction timestamp</td></tr>
+                </tbody>
+            </table>
+
+            <h1 class="main-heading" style="margin-top: 25px;">DATABASE NORMALIZATION</h1>
+            <p>
+                Normalization is a systematic technique of organizing relational database tables to minimize redundant duplicate data and prevent <em>Insertion, Update, and Deletion anomalies</em>.
+            </p>
+
+            <h2 class="sub-heading">1. First Normal Form (1NF)</h2>
+            <p>
+                <strong>Rule:</strong> Each column must contain atomic (indivisible) values, and each record must have a unique identifier (Primary Key).
+            </p>
+            <p>
+                <em>Application in Project:</em> Instead of storing multiple phone numbers or appointments in a single row, each attribute contains exactly one atomic data item. Every table (`admin`, `doctors`, `patients`, `appointments`) is assigned an integer Primary Key (`id`, `doctor_id`, `patient_id`, `appointment_id`).
+            </p>
+
+            <h2 class="sub-heading">2. Second Normal Form (2NF)</h2>
+            <p>
+                <strong>Rule:</strong> The table must be in 1NF and all non-key attributes must be fully functionally dependent on the entire Primary Key (no partial dependencies).
+            </p>
+            <p>
+                <em>Application in Project:</em> All tables use single-column primary keys. Therefore, partial dependencies cannot exist. Doctor attributes depend strictly on `doctor_id`, and patient attributes depend strictly on `patient_id`.
+            </p>
+
+            <h2 class="sub-heading">3. Third Normal Form (3NF)</h2>
+            <p>
+                <strong>Rule:</strong> The table must be in 2NF and must have no transitive dependencies (no non-key attribute should depend on another non-key attribute).
+            </p>
+            <p>
+                <em>Application in Project:</em> In the `appointments` table, we do not store the doctor's name, phone, or patient's address. We only store the foreign keys `doctor_id` and `patient_id`. Any changes to a doctor's telephone number or a patient's address require updating only a single row in their respective master table.
+            </p>
+        </div>
+        <div class="page-footer">15 | Page</div>
+    </div>
+</div>
+
+<!-- ============================================================
+     PAGE 17: SOFTWARE TESTING
+     ============================================================ -->
+<div class="report-page">
+    <div class="page-inner-border">
+        <div class="page-content">
+            <h1 class="main-heading">SOFTWARE TESTING</h1>
+
+            <p>
+                Software testing ensures that the application operates reliably, validates user inputs correctly, guards against runtime failures, and fulfills all user requirements.
+            </p>
+
+            <h2 class="sub-heading">Testing Methodologies Applied:</h2>
+            <ul>
+                <li><strong>16.1 Manual Testing:</strong> The development team entered simulated user data, verified button links, modal popups, and tested browser compatibility manually without automated scripts.</li>
+                <li><strong>16.2 Black Box Testing:</strong> Tests conducted from an external user perspective focused entirely on functional requirements, inputs, and outputs without reviewing internal source code.</li>
+                <li><strong>16.3 White Box Testing:</strong> Verifying code structure, checking boundary loops, verifying database connection fallback routines, and ensuring SQL syntax validity.</li>
+                <li><strong>16.4 Unit Testing:</strong> Testing isolated individual PHP functions, database connection initialization, and JavaScript regex checks independently.</li>
+                <li><strong>16.5 Integration Testing:</strong> Verifying cooperation between integrated modules (e.g., verifying that booking an appointment correctly queries both the doctor table and patient table).</li>
+                <li><strong>16.6 System Testing:</strong> Comprehensive end-to-end testing of the complete Hospital Management System under standard server conditions.</li>
+                <li><strong>16.7 Acceptance Testing:</strong> Final verification against project goals to confirm that the web application satisfies college guidelines.</li>
+            </ul>
+
+            <h2 class="sub-heading">Comprehensive Test Cases &amp; Results</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th style="width: 8%;">TC#</th>
+                        <th style="width: 22%;">Test Scenario</th>
+                        <th style="width: 22%;">Input Given</th>
+                        <th style="width: 24%;">Expected Result</th>
+                        <th style="width: 14%;">Actual Result</th>
+                        <th style="width: 10%;">Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td class="center-text">TC01</td>
+                        <td>Admin Login Valid</td>
+                        <td>admin / admin123</td>
+                        <td>Redirect to dashboard</td>
+                        <td>Dashboard opened</td>
+                        <td class="center-text"><strong>PASS</strong></td>
+                    </tr>
+                    <tr>
+                        <td class="center-text">TC02</td>
+                        <td>Admin Login Invalid</td>
+                        <td>admin / wrongpass</td>
+                        <td>Display error alert</td>
+                        <td>Error alert displayed</td>
+                        <td class="center-text"><strong>PASS</strong></td>
+                    </tr>
+                    <tr>
+                        <td class="center-text">TC03</td>
+                        <td>Add Doctor Success</td>
+                        <td>Dr. Rajesh, Cardio, 9876543210</td>
+                        <td>Insert doctor into DB</td>
+                        <td>Doctor added to table</td>
+                        <td class="center-text"><strong>PASS</strong></td>
+                    </tr>
+                    <tr>
+                        <td class="center-text">TC04</td>
+                        <td>Add Patient Age Limit</td>
+                        <td>Age = 1200</td>
+                        <td>Block (Max 3 digits)</td>
+                        <td>Input capped at 3 digits</td>
+                        <td class="center-text"><strong>PASS</strong></td>
+                    </tr>
+                    <tr>
+                        <td class="center-text">TC05</td>
+                        <td>Indian Mobile Check</td>
+                        <td>Phone = 45210 (invalid)</td>
+                        <td>Red border &amp; block</td>
+                        <td>Validation error shown</td>
+                        <td class="center-text"><strong>PASS</strong></td>
+                    </tr>
+                    <tr>
+                        <td class="center-text">TC06</td>
+                        <td>Indian Mobile Valid</td>
+                        <td>Phone = 9825123456</td>
+                        <td>Green border &amp; accept</td>
+                        <td>Accepted successfully</td>
+                        <td class="center-text"><strong>PASS</strong></td>
+                    </tr>
+                    <tr>
+                        <td class="center-text">TC07</td>
+                        <td>Appt Slot Conflict</td>
+                        <td>Same Doctor, Date &amp; Time</td>
+                        <td>Show duplicate slot error</td>
+                        <td>Conflict alert triggered</td>
+                        <td class="center-text"><strong>PASS</strong></td>
+                    </tr>
+                    <tr>
+                        <td class="center-text">TC08</td>
+                        <td>Appt Date Range</td>
+                        <td>Date &gt; 3 months ahead</td>
+                        <td>Disabled in calendar picker</td>
+                        <td>Calendar picker locked</td>
+                        <td class="center-text"><strong>PASS</strong></td>
+                    </tr>
+                    <tr>
+                        <td class="center-text">TC09</td>
+                        <td>Same Day Time Check</td>
+                        <td>Select past time for today</td>
+                        <td>Restrict to upcoming slots</td>
+                        <td>Past times prevented</td>
+                        <td class="center-text"><strong>PASS</strong></td>
+                    </tr>
+                    <tr>
+                        <td class="center-text">TC10</td>
+                        <td>Doctor Delete Guard</td>
+                        <td>Delete doctor with appts</td>
+                        <td>Warning: linked appts exist</td>
+                        <td>Deletion safely blocked</td>
+                        <td class="center-text"><strong>PASS</strong></td>
+                    </tr>
+                    <tr>
+                        <td class="center-text">TC11</td>
+                        <td>Admin Logout</td>
+                        <td>Click Logout Button</td>
+                        <td>Session destroyed, go home</td>
+                        <td>Redirected to login/home</td>
+                        <td class="center-text"><strong>PASS</strong></td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+        <div class="page-footer">16 | Page</div>
+    </div>
+</div>
+
+<!-- ============================================================
+     PAGE 18: USER INTERFACE DESIGNS / SCREENSHOTS (1 & 2)
+     ============================================================ -->
+<div class="report-page">
+    <div class="page-inner-border">
+        <div class="page-content">
+            <h1 class="main-heading">USER INTERFACE DESIGNS &amp; SCREENSHOTS</h1>
+
+            <p>
+                This section presents the graphical layout and functional capabilities of the major web pages comprising the Hospital Management System.
+            </p>
+
+            <h2 class="sub-heading">1. Public Home Page (`index.php`)</h2>
+            <p><strong>Purpose:</strong> Serves as the primary public entry point for visitors, showcasing hospital specialties, medical staff, facilities gallery, emergency contacts, and direct links to booking.</p>
+            <p><strong>Main Features:</strong> Modern responsive navigation bar with hamburger menu, Ken Burns animated hero background banner, real-time doctor and patient count cards, doctor team directory with specialty badges, photo gallery, and footer.</p>
+            <div class="screenshot-box">
+                [Insert actual project screenshot here: Public Home Page - index.php]
+            </div>
+
+            <h2 class="sub-heading" style="margin-top: 25px;">2. Public Appointment Booking Page (`book_appointment.php`)</h2>
+            <p><strong>Purpose:</strong> Allows patients to book consultation slots without requiring pre-existing account logins.</p>
+            <p><strong>Main Features:</strong> Live client-side JavaScript phone validator (10 digits starting with 6-9), 3-digit age limit, date restriction (today to 3 months), dynamic same-day OPD time slot lock (8:00 AM - 8:00 PM), auto-creation of new patient records, and duplicate appointment collision detection.</p>
+            <div class="screenshot-box">
+                [Insert actual project screenshot here: Public Appointment Booking Page - book_appointment.php]
+            </div>
+        </div>
+        <div class="page-footer">17 | Page</div>
+    </div>
+</div>
+
+<!-- ============================================================
+     PAGE 19: USER INTERFACE DESIGNS / SCREENSHOTS (3 & 4)
+     ============================================================ -->
+<div class="report-page">
+    <div class="page-inner-border">
+        <div class="page-content">
+            <h2 class="sub-heading">3. Admin Login Page (`login.php`)</h2>
+            <p><strong>Purpose:</strong> Secures the administrative management panel against unauthorized access.</p>
+            <p><strong>Main Features:</strong> Clean, minimalist card interface, hospital branding logo, username and password input controls, client-side validation, MD5 authentication against the database, error message alert banner, and 'Back to Home' navigation link.</p>
+            <div class="screenshot-box">
+                [Insert actual project screenshot here: Admin Login Page - login.php]
+            </div>
+
+            <h2 class="sub-heading" style="margin-top: 25px;">4. Admin Dashboard (`backend/admin/dashboard.php`)</h2>
+            <p><strong>Purpose:</strong> Central administrative command center providing live hospital metrics and shortcuts to management modules.</p>
+            <p><strong>Main Features:</strong> Sticky administrative sidebar navigation, analytical count cards (Total Doctors, Total Patients, Total Appointments, Confirmed vs. Pending), quick action buttons (+ Add Doctor, + Add Patient, + Book Appointment), and Recent Appointments log table.</p>
+            <div class="screenshot-box">
+                [Insert actual project screenshot here: Admin Dashboard Page - dashboard.php]
+            </div>
+        </div>
+        <div class="page-footer">18 | Page</div>
+    </div>
+</div>
+
+<!-- ============================================================
+     PAGE 20: USER INTERFACE DESIGNS / SCREENSHOTS (5 & 6)
+     ============================================================ -->
+<div class="report-page">
+    <div class="page-inner-border">
+        <div class="page-content">
+            <h2 class="sub-heading">5. Doctor Management Page (`backend/admin/doctors.php`)</h2>
+            <p><strong>Purpose:</strong> Facilitates complete administration and oversight of all hospital medical specialists.</p>
+            <p><strong>Main Features:</strong> Tabular directory of doctors displaying ID, Name, Department badge, Contact Phone, and Email; "+ Add Doctor" modal with department selector; "Edit Doctor" pre-filled popup modal; safe deletion with verification check to avoid deleting doctors with linked appointments.</p>
+            <div class="screenshot-box">
+                [Insert actual project screenshot here: Doctor Management Page - doctors.php]
+            </div>
+
+            <h2 class="sub-heading" style="margin-top: 25px;">6. Patient Management Page (`backend/admin/patients.php`)</h2>
+            <p><strong>Purpose:</strong> Centralized digital registry for managing patient demographic records.</p>
+            <p><strong>Main Features:</strong> Listing of registered patients with ID, Name, Age, Gender, Phone, and Residential Address; "+ Add Patient" modal with 10-digit Indian phone validator; "Edit Patient" modal; record deletion protected by appointment-link validation.</p>
+            <div class="screenshot-box">
+                [Insert actual project screenshot here: Patient Management Page - patients.php]
+            </div>
+        </div>
+        <div class="page-footer">19 | Page</div>
+    </div>
+</div>
+
+<!-- ============================================================
+     PAGE 21: USER INTERFACE DESIGNS / SCREENSHOTS (7)
+     ============================================================ -->
+<div class="report-page">
+    <div class="page-inner-border">
+        <div class="page-content">
+            <h2 class="sub-heading">7. Appointment Management Page (`backend/admin/appointments.php`)</h2>
+            <p><strong>Purpose:</strong> Direct administration of all patient consultations, scheduling modifications, and status approvals.</p>
+            <p><strong>Main Features:</strong> Comprehensive table joining patient names, doctor names, departments, dates, and times; color-coded status badges (Confirmed = Green, Pending = Yellow, Cancelled = Red); "+ Book Appointment" modal; "Edit Appointment" modal allowing status transitions; record deletion.</p>
+            <div class="screenshot-box">
+                [Insert actual project screenshot here: Appointment Management Page - appointments.php]
+            </div>
+
+            <h2 class="sub-heading" style="margin-top: 25px;">Summary of Modal Dialogs &amp; Auxiliary Interfaces</h2>
+            <ul>
+                <li><strong>Add / Edit Doctor Modal:</strong> Clean pop-up form featuring input fields for name, medical department, 10-digit telephone number, and email.</li>
+                <li><strong>Add / Edit Patient Modal:</strong> Form with name, age (bounded 1-999), gender dropdown, mobile number, and address textarea.</li>
+                <li><strong>Add / Edit Appointment Modal:</strong> Dropdowns dynamically populated with doctors and patients from MySQL, date picker with 3-month boundary, and 15-minute time increment selectors.</li>
+            </ul>
+        </div>
+        <div class="page-footer">20 | Page</div>
+    </div>
+</div>
+
+<!-- ============================================================
+     PAGE 22: IMPLEMENTATION CODE & ARCHITECTURE
+     ============================================================ -->
+<div class="report-page">
+    <div class="page-inner-border">
+        <div class="page-content">
+            <h1 class="main-heading">IMPLEMENTATION CODE DOCUMENTATION</h1>
+
+            <p>
+                The following sections illustrate key implementation logic, database connection routines, security guards, and validation code snippets utilized in the Hospital Management System.
+            </p>
+
+            <h2 class="sub-heading">1. Database Connection &amp; Robust Error Handler (`backend/config/db.php`)</h2>
+            <div class="code-container">
+&lt;?php
+// Database Configuration &amp; Global Constants
+if (!defined('BASE_URL')) define('BASE_URL', '/HMS');
+
+if (!defined('DB_HOST')) define('DB_HOST', 'localhost');
+if (!defined('DB_USER')) define('DB_USER', 'root');
+if (!defined('DB_PASS')) define('DB_PASS', '');
+if (!defined('DB_NAME')) define('DB_NAME', 'hospital_db');
+
+// Connect with suppressed warnings to allow custom handling
+$conn = @mysqli_connect(DB_HOST, DB_USER, DB_PASS, DB_NAME);
+
+if (!$conn) {
+    die("&lt;div class='error-box'&gt;Database connection failed: " 
+        . mysqli_connect_error() . "&lt;/div&gt;");
+}
+
+mysqli_set_charset($conn, 'utf8mb4');
+?&gt;
+            </div>
+
+            <h2 class="sub-heading">2. Admin Authentication &amp; Session Guard (`login.php`)</h2>
+            <div class="code-container">
+&lt;?php
+session_start();
+require_once 'backend/config/db.php';
+
+if ($_SERVER['REQUEST_METHOD'] === 'POST') {
+    $username = trim(mysqli_real_escape_string($conn, $_POST['username'] ?? ''));
+    $password = trim($_POST['password'] ?? '');
+
+    if ($username !== '' &amp;&amp; $password !== '') {
+        $hashed = md5($password);
+        $query  = "SELECT * FROM admin WHERE username='$username' AND password='$hashed' LIMIT 1";
+        $result = mysqli_query($conn, $query);
+
+        if ($result &amp;&amp; mysqli_num_rows($result) === 1) {
+            $admin = mysqli_fetch_assoc($result);
+            $_SESSION['admin_logged_in'] = true;
+            $_SESSION['admin_id']        = $admin['id'];
+            $_SESSION['admin_username']  = $admin['username'];
+            header('Location: ' . BASE_URL . '/backend/admin/dashboard.php');
+            exit();
+        } else {
+            $error = "Wrong username or password. Please try again.";
+        }
+    }
+}
+?&gt;
+            </div>
+        </div>
+        <div class="page-footer">21 | Page</div>
+    </div>
+</div>
+
+<!-- ============================================================
+     PAGE 23: IMPLEMENTATION CODE CONTINUED
+     ============================================================ -->
+<div class="report-page">
+    <div class="page-inner-border">
+        <div class="page-content">
+            <h2 class="sub-heading">3. Appointment Slot Duplicate Check (`book_appointment.php`)</h2>
+            <div class="code-container">
+&lt;?php
+// Prevent booking two appointments for the same doctor at the same date &amp; time
+$dup = mysqli_query($conn,
+    "SELECT appointment_id FROM appointments
+     WHERE doctor_id = $doctor_id
+       AND appointment_date = '$appt_date'
+       AND appointment_time = '$appt_time'
+     LIMIT 1"
+);
+
+if (mysqli_num_rows($dup) &gt; 0) {
+    $message  = "This doctor already has an appointment at that slot. Please choose another.";
+    $msg_type = "danger";
+} else {
+    // Check if patient exists by phone number; if not, create new patient record
+    $existing = mysqli_query($conn, "SELECT patient_id FROM patients WHERE phone='$phone' LIMIT 1");
+    if (mysqli_num_rows($existing) &gt; 0) {
+        $patient_id = mysqli_fetch_assoc($existing)['patient_id'];
+    } else {
+        mysqli_query($conn, "INSERT INTO patients (name, age, gender, phone, address) 
+                             VALUES ('$patient_name', $patient_age, '$gender', '$phone', '$address')");
+        $patient_id = mysqli_insert_id($conn);
+    }
+
+    // Insert new appointment
+    mysqli_query($conn, "INSERT INTO appointments (patient_id, doctor_id, appointment_date, appointment_time, status)
+                         VALUES ($patient_id, $doctor_id, '$appt_date', '$appt_time', 'Pending')");
+    $message = "Appointment booked successfully!";
+}
+?&gt;
+            </div>
+
+            <h2 class="sub-heading">4. Client-Side Input Validation (`JavaScript`)</h2>
+            <div class="code-container">
+// Live 10-digit Indian Mobile Number Validator
+var phoneInput = document.getElementById('phone');
+if (phoneInput) {
+    phoneInput.addEventListener('input', function () {
+        // Strip any non-numeric characters and cap at 10 digits
+        this.value = this.value.replace(/[^0-9]/g, '').slice(0, 10);
+        var isValid = /^[6-9][0-9]{9}$/.test(this.value);
+        this.style.borderColor = this.value.length === 0 ? '' : (isValid ? 'green' : 'red');
+    });
+}
+
+// 3-Digit Maximum Age Restrictor
+var ageInput = document.getElementById('patient_age');
+if (ageInput) {
+    ageInput.addEventListener('input', function () {
+        if (this.value.length &gt; 3) this.value = this.value.slice(0, 3);
+    });
+}
+            </div>
+        </div>
+        <div class="page-footer">22 | Page</div>
+    </div>
+</div>
+
+<!-- ============================================================
+     PAGE 24: CONCLUSION & FUTURE ENHANCEMENTS
+     ============================================================ -->
+<div class="report-page">
+    <div class="page-inner-border">
+        <div class="page-content">
+            <h1 class="main-heading">CONCLUSION</h1>
+
+            <p>
+                The <strong>Hospital Management System</strong> was conceptualized, designed, implemented, and thoroughly tested as a partial fulfillment of the Bachelor of Computer Applications (BCA) 5th Semester academic curriculum at <strong>Dr. V. R. Godhaniya I.T. College, Porbandar</strong>.
+            </p>
+            <p>
+                The development of this project successfully replaces tedious, error-prone manual register books with an organized, automated web application. Through this digital solution:
+            </p>
+            <ul>
+                <li>Patient, doctor, and consultation records are centralized securely inside a normalized MySQL relational database.</li>
+                <li>Appointment slot conflicts are prevented automatically via database query validation.</li>
+                <li>Hospital administrators gain real-time operational insights through dynamic dashboard counting metrics.</li>
+                <li>Patients and reception staff can schedule appointments quickly with rigorous phone number, age, and date/time validation checks.</li>
+                <li>The interface responds fluidly across all modern display devices, from mobile phones to high-resolution desktop displays.</li>
+            </ul>
+            <p>
+                From an educational perspective, this project offered our team members—<strong>Mahesh Agath, Chauhan Malde, and Rathod Pankaj</strong>—an invaluable opportunity to synthesize software engineering concepts, database normalization, procedural backend PHP coding, front-end styling, and debugging into a cohesive, functional application.
+            </p>
+
+            <h1 class="main-heading" style="margin-top: 30px;">FUTURE ENHANCEMENTS</h1>
+            <p>
+                While the current version of the Hospital Management System addresses all core requirements, future iterations can introduce several advanced capabilities:
+            </p>
+            <ol>
+                <li><strong>Automated SMS &amp; Email Notifications:</strong> Integrating Twilio or SMTP services to transmit automatic SMS confirmation alerts and appointment reminders to patients.</li>
+                <li><strong>Electronic Medical Prescription (EHR) Module:</strong> Allowing doctors to log in, review patient diagnostic history, and generate digital printable prescriptions.</li>
+                <li><strong>In-Patient (IPD) &amp; Bed Allocation:</strong> Managing hospital rooms, general wards, intensive care units (ICU), and bed availability tracking.</li>
+                <li><strong>Digital Billing &amp; Invoicing:</strong> Generating computerized invoices for consultation fees, laboratory investigations, and medication charges.</li>
+                <li><strong>Online Payment Gateway Integration:</strong> Integrating Razorpay, UPI, or Stripe for contactless advance payment of consultation fees.</li>
+                <li><strong>Dedicated Mobile Applications:</strong> Developing native Android and iOS mobile applications for doctors and patients using Flutter or React Native.</li>
+            </ol>
+        </div>
+        <div class="page-footer">23 | Page</div>
+    </div>
+</div>
+
+<!-- ============================================================
+     PAGE 25: BIBLIOGRAPHY / REFERENCES
+     ============================================================ -->
+<div class="report-page">
+    <div class="page-inner-border">
+        <div class="page-content">
+            <h1 class="main-heading">BIBLIOGRAPHY / REFERENCES</h1>
+
+            <p>
+                During the analysis, design, development, and documentation of the Hospital Management System, the following textbooks, reference manuals, and online documentation resources were consulted:
+            </p>
+
+            <h2 class="sub-heading">A. Reference Books:</h2>
+            <ol>
+                <li><strong>"PHP and MySQL Web Development"</strong> by Luke Welling &amp; Laura Thomson (Addison-Wesley Professional).</li>
+                <li><strong>"Database System Concepts"</strong> (6th Edition) by Abraham Silberschatz, Henry F. Korth, and S. Sudarshan (McGraw-Hill Education).</li>
+                <li><strong>"Software Engineering: A Practitioner's Approach"</strong> by Roger S. Pressman (McGraw-Hill).</li>
+                <li><strong>"HTML and CSS: Design and Build Websites"</strong> by Jon Duckett (John Wiley &amp; Sons).</li>
+                <li><strong>"JavaScript and JQuery: Interactive Front-End Web Development"</strong> by Jon Duckett.</li>
+            </ol>
+
+            <h2 class="sub-heading">B. Technical Documentation &amp; Web References:</h2>
+            <ol>
+                <li><strong>PHP Official Documentation:</strong> <a href="https://www.php.net/manual/en/" target="_blank">https://www.php.net/manual/en/</a> – Procedural MySQLi functions, sessions, and superglobals.</li>
+                <li><strong>MySQL 8.0 Reference Manual:</strong> <a href="https://dev.mysql.com/doc/" target="_blank">https://dev.mysql.com/doc/</a> – Foreign key constraints, indexing, and transactional data types.</li>
+                <li><strong>MDN Web Docs (Mozilla Developer Network):</strong> <a href="https://developer.mozilla.org/" target="_blank">https://developer.mozilla.org/</a> – HTML5 semantic standards, CSS Flexbox &amp; Grid, Vanilla JavaScript DOM APIs.</li>
+                <li><strong>W3Schools Web Tutorials:</strong> <a href="https://www.w3schools.com/" target="_blank">https://www.w3schools.com/</a> – PHP form handling, regular expressions, and CSS media queries.</li>
+                <li><strong>Apache Friends XAMPP:</strong> <a href="https://www.apachefriends.org/" target="_blank">https://www.apachefriends.org/</a> – Apache and MySQL local stack configuration guide.</li>
+            </ol>
+
+            <div style="margin-top: 50px; text-align: center; border-top: 1px solid #777; padding-top: 14px;">
+                <p class="no-indent" style="font-weight: bold; font-size: 11pt;">
+                    *** END OF PROJECT REPORT ***
+                </p>
+                <p class="no-indent" style="font-size: 10pt; color: #555; margin-top: 4px;">
+                    Hospital Management System &bull; Dr. V. R. Godhaniya I.T. College, Porbandar &bull; BCA Semester 5
+                </p>
+            </div>
+        </div>
+        <div class="page-footer">24 | Page</div>
+    </div>
+</div>
+
+</body>
+</html>
