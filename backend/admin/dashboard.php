@@ -8,6 +8,19 @@
 session_start();
 require_once '../config/db.php';    // DB + BASE_URL  (one level up from admin/)
 
+// db.php may expose the connection under a different common name.
+if (!isset($conn)) {
+    if (isset($connection) && $connection instanceof mysqli) {
+        $conn = $connection;
+    } elseif (isset($mysqli) && $mysqli instanceof mysqli) {
+        $conn = $mysqli;
+    }
+}
+
+if (!isset($conn) || !($conn instanceof mysqli)) {
+    die('Database connection unavailable.');
+}
+
 // ── Auth Guard ───────────────────────────────────────────────
 if (!isset($_SESSION['admin_logged_in']) || $_SESSION['admin_logged_in'] !== true) {
     header('Location: ' . BASE_URL . '/login.php');
@@ -15,7 +28,7 @@ if (!isset($_SESSION['admin_logged_in']) || $_SESSION['admin_logged_in'] !== tru
 }
 
 // ── Helper: safe count query ────────────────────────────────
-function db_count($conn, $sql) {
+function db_count(mysqli $conn, string $sql): int {
     $r = mysqli_query($conn, $sql);
     if (!$r) return 0;
     $row = mysqli_fetch_row($r);

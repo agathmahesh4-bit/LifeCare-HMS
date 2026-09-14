@@ -14,7 +14,7 @@
             &copy; <?php echo date('Y'); ?>
             <strong>LifeCare Hospital Management System</strong>
             &nbsp;|&nbsp; BCA Semester‑5 Project
-            &nbsp;|&nbsp; Built with ❤️ using PHP &amp; MySQL
+            &nbsp;|&nbsp; Built with using PHP &amp; MySQL
         </p>
         <p style="margin-top:6px; opacity:.7; font-size:.8rem;">
             🏥 Providing Quality Healthcare Services

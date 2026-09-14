@@ -7,6 +7,7 @@
 
 session_start();
 require_once '../config/db.php';
+/** @var mysqli $conn */
 
 // Auth Guard
 if (!isset($_SESSION['admin_logged_in']) || $_SESSION['admin_logged_in'] !== true) {
