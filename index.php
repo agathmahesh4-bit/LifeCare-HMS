@@ -13,15 +13,23 @@ require_once 'backend/includes/header.php'; // Common navbar
 $pageTitle  = 'Home';
 $activePage = 'home';
 
-// ── Live stats ──────────────────────────────────────────────
-$total_doctors      = mysqli_fetch_row(mysqli_query($conn, "SELECT COUNT(*) FROM doctors"))[0];
-$total_patients     = mysqli_fetch_row(mysqli_query($conn, "SELECT COUNT(*) FROM patients"))[0];
-$total_appointments = mysqli_fetch_row(mysqli_query($conn, "SELECT COUNT(*) FROM appointments"))[0];
+// ── Live stats (null-safe) ───────────────────────────────────
+function safe_count($conn, $sql) {
+    $r = mysqli_query($conn, $sql);
+    if (!$r) return 0;
+    $row = mysqli_fetch_row($r);
+    return $row ? (int)$row[0] : 0;
+}
 
-// ── All doctors for the "Our Doctors" section ───────────────
+$total_doctors      = safe_count($conn, "SELECT COUNT(*) FROM doctors");
+$total_patients     = safe_count($conn, "SELECT COUNT(*) FROM patients");
+$total_appointments = safe_count($conn, "SELECT COUNT(*) FROM appointments");
+
+// ── All doctors for the "Our Doctors" section ────────────────
 $doctors_result = mysqli_query($conn,
     "SELECT * FROM doctors ORDER BY department ASC, name ASC"
 );
+if (!$doctors_result) $doctors_result = null;
 ?>
 
 <!-- ============================================================

@@ -14,12 +14,20 @@ if (!isset($_SESSION['admin_logged_in']) || $_SESSION['admin_logged_in'] !== tru
     exit();
 }
 
+// ── Helper: safe count query ────────────────────────────────
+function db_count($conn, $sql) {
+    $r = mysqli_query($conn, $sql);
+    if (!$r) return 0;
+    $row = mysqli_fetch_row($r);
+    return $row ? (int)$row[0] : 0;
+}
+
 // ── Stats ────────────────────────────────────────────────────
-$total_doctors      = mysqli_fetch_row(mysqli_query($conn, "SELECT COUNT(*) FROM doctors"))[0];
-$total_patients     = mysqli_fetch_row(mysqli_query($conn, "SELECT COUNT(*) FROM patients"))[0];
-$total_appointments = mysqli_fetch_row(mysqli_query($conn, "SELECT COUNT(*) FROM appointments"))[0];
-$confirmed_appts    = mysqli_fetch_row(mysqli_query($conn, "SELECT COUNT(*) FROM appointments WHERE status='Confirmed'"))[0];
-$pending_appts      = mysqli_fetch_row(mysqli_query($conn, "SELECT COUNT(*) FROM appointments WHERE status='Pending'"))[0];
+$total_doctors      = db_count($conn, "SELECT COUNT(*) FROM doctors");
+$total_patients     = db_count($conn, "SELECT COUNT(*) FROM patients");
+$total_appointments = db_count($conn, "SELECT COUNT(*) FROM appointments");
+$confirmed_appts    = db_count($conn, "SELECT COUNT(*) FROM appointments WHERE status='Confirmed'");
+$pending_appts      = db_count($conn, "SELECT COUNT(*) FROM appointments WHERE status='Pending'");
 
 // ── Recent 5 appointments ────────────────────────────────────
 $recent_sql = "
@@ -28,7 +36,7 @@ $recent_sql = "
     FROM   appointments a
     JOIN   patients p ON a.patient_id = p.patient_id
     JOIN   doctors  d ON a.doctor_id  = d.doctor_id
-    ORDER BY a.created_at DESC
+    ORDER BY a.appointment_id DESC
     LIMIT 5
 ";
 $recent_appts = mysqli_query($conn, $recent_sql);
